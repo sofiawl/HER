@@ -28,6 +28,7 @@ Modes per skill: **professor**, **caveman**, **adhd**. Session toggles: `/her:ca
 | research | `/her:research` | professor | sources (default), discourse (last30days if installed), or spike |
 | research | `/her:report` | professor | Kinebot LaTeX report from a research folder |
 | research | `/her:recap` | professor | Weekly recap + short pt-BR deck (`plan` / `build`) |
+| research | `/her:checkpoint` | professor | Weekly checkpoint page, you approve before it builds |
 | plan | `/her:grill-me` | professor | You drive; one question at a time |
 | plan | `/her:grilling` | professor | Model-fired rounds when a decision is stuck |
 | plan | `/her:debate` | professor | Argue until there is a real decision |

@@ -26,6 +26,7 @@ You don't need to remember every HER skill, ask this one instead.
 **report** (professor)
 - `/her:report`: Kinebot LaTeX report from a kinebot-research folder (ranks results, you approve, then writes and compiles).
 - `/her:recap`: weekly recap and pt-BR slide deck from Claude sessions, Cursor, git and Kineloop (plan, you approve, then builds and checks).
+- `/her:checkpoint`: weekly checkpoint page; you approve the content, then it builds.
 
 **plan code** (professor)
 - `/her:grill-me`: user-only one-question-at-a-time interview (summary + debate handoff).
@@ -65,6 +66,7 @@ Infra without a skill, never suggest as a fit: pxpipe, fast-jev-compaction (inst
 - **Unknowns**: `/her:research` (sources mode), or `discourse` / `spike` when that fits.
 - **Writing up research**: `/her:report` once experiments in a kinebot-research folder are done.
 - **What did I do this week / weekly presentation**: `/her:recap`.
+- **Weekly checkpoint**: `/her:checkpoint`.
 - **Review someone else's PR**: `/her:pr-review <number>`.
 - **Answer feedback on her PR**: `/her:address-review <number>` (or current branch PR).
 - **Context overload**: paste the other session link into a new chat; `/her:caveman` or `/her:adhd` for reply shape.
