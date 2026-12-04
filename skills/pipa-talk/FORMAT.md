@@ -14,9 +14,9 @@ The look comes from `template.html` (based on the Kinebot product decks): a fixe
 | Block | Use | Markup |
 |---|---|---|
 | Cover | Only the question as title (key word in `span` blue) and a small drawing of the topic on the right. Logo and the kicker with name and date above the title. No sub line, no chips | `.title-slide`, `.title-wrap`, `svg.hero` |
-| Side cards + chart | A finding with one hero number | `.side` (470 px) with `.card` holding `.kv` and `.kl`, then `.warn` or `.gc` cards; `.chartbox` on the right with `.legend` right above the `svg` |
-| Diagram | Method, pipeline, who sees what | `svg.dg` filled by `renderDiagram(id, {boxes, edges})`; box kinds `web`, `api`, `db`, `ai`, `ok`, `err`, `note`, `box` (group) |
-| Example | The running example | `.side` with the score, `.card` with `table.extable` (Referência vs each source, `td.ok` and `td.no`) |
+| Side cards + chart | A finding with one hero number | `.side` (470 px), always in this order and colors: white `.card` with `.kv` and `.kl`, then an orange `.warn` card for the caveat, then a yellow `.ex` card "No exemplo" with a specific title. `.chartbox` on the right with `.legend` right above the `svg` |
+| Diagram | Method, pipeline, who sees what | `svg.dg` filled by `renderDiagram(id, {boxes, edges})`; box kinds `web`, `api`, `db`, `ai`, `ok`, `err`, `note`, `box` (group). Boxes are only steps of the flow; a baseline or remark goes in a `.sidenote` under the diagram, never in a box |
+| Example | The running example | Top row: the player on the left (about 540 px) and, on the right, a description card and a yellow `.ex` card. Bottom: `table.extable` in a full-width card (Referência vs each source, `td.ok` and `td.no`) |
 | Example tie | One line on a later slide | `.card.ex` with `h3` tag "No exemplo" |
 | Image grid | Real frames side by side | `.card` with `.fgrid`, captions `figcaption.ok` / `.bad`; every image gets the full-screen arrows |
 | Video | The running example, so people see it themselves | `.vplayer`: click the video to play or pause (a round play icon shows while paused), controls drawn over the video on a transparent gradient that appear only on hover (full-screen arrows on the top right, scrubber, time and 0,5x at the bottom, and `.vmarks` buttons) that jump to the key seconds (`data-t`) |
