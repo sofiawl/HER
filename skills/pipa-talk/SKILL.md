@@ -65,7 +65,7 @@ Read the deck HTML and roteiro, extract the text per slide, then run `REVIEW.md`
 - No subtitle line in the footer, the source goes in the roteiro.
 - Text in Brazilian Portuguese, decimal comma. No em dash, en dash or emoji.
 - Faces in real frames stay blurred.
-- Every video plays in the player (controls over the video that appear on hover, moment buttons, full-screen arrows) and every image opens bigger on click (`FORMAT.md` Media). This holds in skills that override the format.
+- Every video plays in the player (controls over the video that appear on hover, moment buttons, full-screen arrows) and every image has the same full-screen arrows (`FORMAT.md` Media). This holds in skills that override the format.
 
 ## Subagents
 

@@ -40,7 +40,7 @@ Questions to put at the end of the plan, only for real gaps: cost source, an ima
 - Cost and time: say the statistic (mean error, median) and the unit. Cost shows tokens too when part of the pipeline runs on own hardware at zero API cost.
 - The image on a slide must match its text: a distance above the table limit shows the real measured value and the clamped value, a "now works" claim shows the frame from the run that now works.
 - A table row she asked to drop stays dropped on every later render.
-- Every video uses the player and every image opens bigger on click: copy `../pipa-talk/media.html` into the deck as `../pipa-talk/FORMAT.md` (Media) says.
+- Every video uses the player and every image has the same full-screen arrows: copy `../pipa-talk/media.html` into the deck as `../pipa-talk/FORMAT.md` (Media) says.
 
 ## 4. Render and check
 

@@ -18,7 +18,7 @@ The look comes from `template.html` (based on the Kinebot product decks): a fixe
 | Diagram | Method, pipeline, who sees what | `svg.dg` filled by `renderDiagram(id, {boxes, edges})`; box kinds `web`, `api`, `db`, `ai`, `ok`, `err`, `note`, `box` (group) |
 | Example | The running example | `.side` with the score, `.card` with `table.extable` (Referência vs each source, `td.ok` and `td.no`) |
 | Example tie | One line on a later slide | `.card.ex` with `h3` tag "No exemplo" |
-| Image grid | Real frames side by side | `.card` with `.fgrid`, captions `figcaption.ok` / `.bad`; every image opens bigger on click |
+| Image grid | Real frames side by side | `.card` with `.fgrid`, captions `figcaption.ok` / `.bad`; every image gets the full-screen arrows |
 | Video | The running example, so people see it themselves | `.vplayer`: click the video to play or pause (a round play icon shows while paused), controls drawn over the video on a transparent gradient that appear only on hover (full-screen arrows on the top right, scrubber, time and 0,5x at the bottom, and `.vmarks` buttons) that jump to the key seconds (`data-t`) |
 | Closing: proposal | Research and decision decks | `.side` "O que sabemos" with two `.kv.sm` cards, `.prop` dark card with numbered `.it` rows |
 | Closing: takeaways | Explainer, training, product | `.cards3` with three ideas, a `.gc` card with where to see more |
@@ -26,12 +26,12 @@ The look comes from `template.html` (based on the Kinebot product decks): a fixe
 
 ## Media
 
-Every deck HER builds, in any format, shows videos in the player and opens images on click. `template.html` already has both. Another format (recap's, or an old deck) takes them from `media.html`: its style goes into the deck CSS, the `#lb` div right after `<body>`, the `.vplayer` block where the video goes, and its script before the navigation code. Then wire the navigation: the slide change calls `pauseAll()` and `closeLb()`, the click handler ignores `.vplayer, .zoomable, .fgrid img, #lb`, and the keydown handler closes the lightbox on Escape and ignores keys while focus is inside a player.
+Every deck HER builds, in any format, shows videos in the player and gives every image the full-screen arrows. `template.html` already has both. Another format (recap's, or an old deck) takes them from `media.html`: its style goes into the deck CSS, the `#lb` div right after `<body>`, the `.vplayer` block where the video goes, and its script before the navigation code. Then wire the navigation: the slide change calls `pauseAll()` and `closeLb()`, the click handler ignores `a, .vplayer, .zwrap, #lb`, and the keydown handler closes the full-screen image on Escape and ignores keys while focus is inside a player.
 
 
 - Videos live in `video/<id>.mp4` next to the deck, images in `img/`. Use the face-blurred version when the deck leaves the team.
 - Mark buttons name the moment and the second ("Squat 1,6 s"), and pause on that frame.
-- Any `img.zoomable` or `.fgrid img` opens in the lightbox; click or Esc closes it. Clicks on the player or an image never change slide, and the slide change pauses every video.
+- Any `img.zoomable` or `.fgrid img` gets the same full-screen arrows as the video, on its top right, shown on hover. Only the arrows open it, in real full screen (the image fills the screen, caption at the bottom); the shrink arrows or Esc close it. Clicks on the player or an image never change slide, and the slide change pauses every video.
 - If the video file is missing, the player says where to put it instead of breaking the slide.
 
 ## Charts
