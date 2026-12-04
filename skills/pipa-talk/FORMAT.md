@@ -13,7 +13,7 @@ The look comes from `template.html` (based on the Kinebot product decks): a fixe
 
 | Block | Use | Markup |
 |---|---|---|
-| Cover | Question as title, the key word in `span` blue, one sub line, 3 or 4 chips, a small drawing on the right | `.title-slide`, `.title-wrap`, `svg.hero` |
+| Cover | Only the question as title (key word in `span` blue) and a small drawing of the topic on the right. Logo and the kicker with name and date above the title. No sub line, no chips | `.title-slide`, `.title-wrap`, `svg.hero` |
 | Side cards + chart | A finding with one hero number | `.side` (470 px) with `.card` holding `.kv` and `.kl`, then `.warn` or `.gc` cards; `.chartbox` on the right with `.legend` right above the `svg` |
 | Diagram | Method, pipeline, who sees what | `svg.dg` filled by `renderDiagram(id, {boxes, edges})`; box kinds `web`, `api`, `db`, `ai`, `ok`, `err`, `note`, `box` (group) |
 | Example | The running example | `.side` with the score, `.card` with `table.extable` (Referência vs each source, `td.ok` and `td.no`) |

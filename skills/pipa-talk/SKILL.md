@@ -63,6 +63,7 @@ Read the deck HTML and roteiro, extract the text per slide, then run `REVIEW.md`
 - Say once, early, when the reference is one person's labels.
 - The closing slide follows the deck type. In research and decision decks: "O que sabemos" on the left (two numbers), the proposal in a single column on the right, no "O que não sabemos" and no "Para decidir hoje" unless she asks.
 - No subtitle line in the footer, the source goes in the roteiro.
+- Cover: only the title and the drawing (plus logo, name and date). No subtitle line and no chips.
 - Text in Brazilian Portuguese, decimal comma. No em dash, en dash or emoji.
 - Faces in real frames stay blurred.
 - Every video plays in the player (controls over the video that appear on hover, moment buttons, full-screen arrows) and every image has the same full-screen arrows (`FORMAT.md` Media). This holds in skills that override the format.
