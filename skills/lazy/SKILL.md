@@ -77,7 +77,7 @@ Drop lines that do not apply. Deliberate shortcuts always get a `Skipped:` line.
 
 ## Next
 
-Working from a sub plan (`.scratch/<feature>/subs/NN-*.md`): tick its acceptance criteria, keep the diff under its 750 lines, then suggest `/her:judge`, then `/her:to-pr write sub`.
+Working from a sub plan (`.scratch/<feature>/subs/NN-*.md`): tick its acceptance criteria, keep the diff under its 750 lines, then suggest `/her:metrics` for risky or perf subs, then `/her:to-pr write sub`, then `/her:rodrigo` once the PRs are open.
 
 ## Subagents
 

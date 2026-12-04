@@ -20,5 +20,5 @@ Humanizer applies this on top of the channel file. It is **surface only**: wordi
 
 ## Not a review pass
 
-- Not `/her:pr-review`, not `/her:judge`, not a second pass on whether the content should ship.
+- Not `/her:pr-review`, not `/her:metrics`, not a second pass on whether the content should ship.
 - Not a translation unless the channel language differs from the draft; then translate **meaning only**, keep identifiers and numbers as in the draft.

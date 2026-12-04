@@ -90,11 +90,17 @@ Repeat until `her next <id>` prints `"finished": true`.
    blocked because the model was not strong enough, move it up a tier in
    `plan.json` and run `her check` first.
 7. Between rounds, say one line of progress: which steps finished, which run.
+8. After a step opens PRs, and after any restack or fixup of a stack, run
+   `/her:rodrigo` on the stack: a fresh read-only `sonnet` subagent with
+   `skills/rodrigo/SKILL.md`, the PR numbers and the repo path. Show Sofia
+   the findings. Fixes she accepts go back as new steps (`/her:lazy` for
+   code, `/her:to-pr update` for bodies); then run rodrigo again.
 
 ## Finish
 
-Run `her summary <id>` and report in chat: what each step did, the judge
-verdicts, PR links, open questions, missing skills. With a card, comment the
+Run `her summary <id>` and report in chat: what each step did, the metrics
+verdicts, the last rodrigo result per stack, PR links, open questions,
+missing skills. With a card, comment the
 summary on it (`kineloop_add_issue_comment`) after `../humanizer/PASS.md`
 channel `kineloop-comment`, and move it to review when PRs are open. Any card
 title, description, or document HER creates or edits on Kineloop: `kineloop-card`
@@ -115,3 +121,4 @@ Model tiers: HER rule 6. Cursor slugs per chore: `../MODELS-CURSOR.md`.
 | Grilling, plan writing, approval, the loop | main | Needs the conversation |
 | A step | per `plan.json` | Fresh implementer, brief from `her begin` |
 | Review of a writing step | `opus` | Fresh read-only reviewer, brief from `her review-brief` |
+| rodrigo after PRs open or a restack | `sonnet` (rodrigo runs its own passes) | Fresh read-only subagent, findings to Sofia |

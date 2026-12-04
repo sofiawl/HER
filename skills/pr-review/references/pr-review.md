@@ -79,7 +79,7 @@ Identify the **ai-review** check (or the repo workflow name from `docs/ai-pr-rev
 - the ai-review (or equivalent) check is **success** on the PR head, **or**
 - at least one **inline review comment** from the bot on this PR.
 
-**Fallback** when **both** are missing: run **§7** (full defect checklist). Do not run §6 human-only pass in fallback mode.
+**Fallback** when **both** are missing: run **§7** (full defect checklist). Do not run the §6 layers in fallback mode.
 
 When automation **is** present:
 
@@ -88,14 +88,7 @@ When automation **is** present:
 - Do **not** duplicate Ruff/mypy/Jev convention nits unless QA or behavior proves them wrong.
 - Wrong dismiss of a real bot/human point → one short **ISSUE:** reinforcing it.
 
-**Placement maps** (§6 human pass; not the defect checklists):
-
-| Repo | Architecture / what-goes-where |
-|---|---|
-| **kinebot-standard** | `frontend-layer-map.md`, `backend-layer-map.md`, `frontend-extras.md` under `docs/ai-pr-review/` |
-| **kinebot-cosmos** | `CLAUDE.md`, layering docs, `scripts/guidelines_review/` expectations if documented |
-| **kinebot-lambda** | `CLAUDE.md` |
-| **kinebot-research** | Same map files as cosmos via API when missing locally; **research** verdict bar in §7 only applies in fallback |
+**Placement maps** (layer maps per repo) live in `../../architect/SKILL.md` §2; the architect layer reads them, not the defect checklists.
 
 Detect repo from `gh pr view --json headRepository,nameWithOwner`.
 
@@ -118,36 +111,34 @@ Findings from QA trump diff-only guesses: failed QA → **ISSUE** when output is
 
 Visual QA steps: capture PNG/video in `/tmp/pr-<PR>-evidence/` when the environment allows (ffmpeg frame, Playwright if the repo already has it, exported UI). When capture is not possible, use **§9** screenshot block for Sofia (exact commands, not vague).
 
-## 6. Human pass (automation present only)
+## 6. Layers (automation present only)
 
 Skip this section in **fallback** (§7). Bar: **code health improving**, producer tone (not a second lint pass).
 
-### Architecture and placement
+### Run the layers in parallel
 
-- **Layer / seam:** Wrong folder or call direction vs layer map → **SUGGESTION** by default; **ISSUE** only when the map is explicit and the path is clearly production / `app/` with a real defect risk.
-- **Design fit:** Belongs in this repo, module, and **this PR in the stack**? Deep module vs shallow pass-through?
-- **Stack routing:** If the fix belongs in another stack PR, say so in the inline: `SUGGESTION: … (belongs in PR #<n>, stack order <k>).` Do not ask the author to fix stack-top integration in a lower sub when the body already assigns that work to a later PR.
-- **Reuse:** Grep before suggesting new helpers; duplicate of existing util → **SUGGESTION** with path.
+One message, one subagent per layer. Each gets: worktree path, PR number, base, head SHA, stack map and `depth` from §2, §5 QA results, and the bot and human inline comments from §3. Each returns findings; none posts.
 
-### Dead weight and duplication
+| Layer | Runs on | Answers |
+|---|---|---|
+| `../../rodrigo/SKILL.md` | Every PR; target = this PR, stack map for cohesion | Is everything where the PR says it is: body claims, cohesion, head stands alone, tests pin behavior, silent fails |
+| `../../architect/SKILL.md` | Every PR; deep pass only when `depth: deep` | Is the design and placement right: layer map, stack routing, reuse, dead weight, size gate |
+| `../../metrics/SKILL.md` | **Single** and **stack-top** only (`depth: deep`) | Did the numbers regress; its "As a pr-review layer" section |
 
-- **ISSUE:** new **public** unused surface (exports, API) that will mislead the next change, **unless** a named later stack PR will wire it and the default path is noop-safe.
-- **TODO:** safe delete in this PR (imports, dead branch introduced here).
-- **SUGGESTION** / **THOUGHT:** wider cleanup out of scope.
+Lower stack PRs get rodrigo + architect light pass only: no metrics, no extra deep commands.
 
-Stack rules: no **SUGGESTION** to wire before merge when noop-safe and a later PR owns it; scaffold params for the next corrector are not **TODO** unless CI blocks.
+### Posting gate
 
-### Deep pass (singles and stack-top only)
+- **architect verdict rethink, rework or split:** post **only** the architect findings (plus a metrics FAIL row when it proves the same point). Nitpicks on code that will be rewritten are noise; keep rodrigo findings in the §9 chat report for Sofia, not on GitHub. Verdict **REQUEST_CHANGES**.
+- **architect verdict fits:** merge all three layers into one review.
 
-Not `/her:judge`. At most **1–2** extra commands beyond §5 QA, chosen from what the PR already documents or CI runs. Stop early; cite output in chat and in `# Evidence`, not a metric table.
+### Merge and dedupe
 
-Use deep to answer: happy path + one failure path proved? revert safe? wrong integration point? split needed (cosmos 750 +100 lines)?
-
-**Light pass** (lower stack): §5 QA + architecture/dead-weight rules above, **no** extra §6 deep commands.
-
-Do **not** duplicate bot defect checklist items unless QA proves the bot wrong.
-
-**Size gate** (additions + deletions): cosmos 750 (+100); other team repos 1500 → **REQUEST_CHANGES** (split). >30 files → one **SUGGESTION** smell.
+- Drop any finding the bot already raised on the same path and line or the same root cause (§3). Do **not** re-flag the same bot issue in new words. Wrong dismiss of a real bot/human point → one short **ISSUE:** reinforcing it.
+- Drop findings that duplicate each other across layers; keep the one with the clearest fix, under the label of the stronger layer (architect for placement, rodrigo for claims and tests, metrics for numbers).
+- Do **not** duplicate Ruff/mypy/Jev convention nits unless QA or behavior proves them wrong.
+- Map each kept finding to an inline per `../COMMENT-VOICE.md`: rodrigo "move hunk to #N" → **SUGGESTION** naming the PR; false body claim → **ISSUE** when a reviewer would merge blind, else **TODO**; metrics FAIL → **ISSUE** with the before/after numbers; architect labels pass through.
+- A finding with no line in this PR's diff (body claim, other PR) goes on the nearest changed line it concerns, or to Sofia in §9 chat when there is none.
 
 **Template gate:** unreadable description or QA nobody can run → **REQUEST_CHANGES** after §5 attempt.
 
@@ -202,7 +193,7 @@ Humanize each inline via `../../humanizer/PASS.md` (`pr-review-inline`); skip em
 
 Required on **kinebot-standard** and **kinebot-cosmos**. Separate PR comment, not review `body`.
 
-Write `/tmp/evidence-<PR>.md` starting with `# Evidence`, then QA steps run (pass/fail, one line each) and deep-pass commands when §6 deep ran.
+Write `/tmp/evidence-<PR>.md` starting with `# Evidence`, then QA steps run (pass/fail, one line each), architect deep-pass commands when §6 deep ran, and the metrics table when metrics ran.
 
 Post with **`gh`**:
 
@@ -266,7 +257,7 @@ Apply adds/removes with `gh pr edit <PR> --add-label … --remove-label …`. Re
 
 Run §1 cleanup before chat.
 
-**Chat to Sofia:** PR URL; one-line what changed; `depth` and stack-top `#`; verdict; label counts; **producer pass** (architecture, placement, cleanup, split, **which stack PR should change**); full QA; ISSUE file:lines; worktree confirmed gone.
+**Chat to Sofia:** PR URL; one-line what changed; `depth` and stack-top `#`; verdict; label counts; architect verdict and **producer pass** (architecture, placement, cleanup, split, **which stack PR should change**); rodrigo findings held back by the posting gate; metrics table when it ran; full QA; ISSUE file:lines; worktree confirmed gone.
 
 **Screenshots Sofia must capture** (when §5 could not): a numbered block, each item exactly:
 

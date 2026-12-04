@@ -1,6 +1,6 @@
 # Humanizer pass (embedded)
 
-Not a skill. Parent skills call this **after** the draft has the right facts and structure, **before** save or post. Surface voice only: not `/her:judge`, not a content review.
+Not a skill. Parent skills call this **after** the draft has the right facts and structure, **before** save or post. Surface voice only: not `/her:metrics`, not a content review.
 
 Load `CORE.md`, the channel row from `CHANNELS.md`, and that channel's voice file.
 

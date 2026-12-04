@@ -44,16 +44,16 @@ Branch names, commit messages and ticket URLs: HER rule 9.
    - `.scratch/<feature-slug>/stack.md`: the stack diagram, then a table `Order | Branch | Scope | Issue | Est. lines | Type`, then the graveyard (empty at first).
    - `.scratch/<feature-slug>/subs/NN-<slug>.md` per sub, `NN` in stack order: Goal, Scope in/out (and which sub does the out part), Acceptance criteria as checkboxes, How to test with expected results, Depends on, Estimated lines, Type, Issue (Linear ID, blank if none yet).
    Touch nothing else, not even `.gitignore`.
-8. **Hand off.** Path of `stack.md` and the first sub. Per sub: `/her:lazy <sub file>`, then `/her:to-pr write sub` (it self-verifies thin). Add `/her:judge` before write for risky or perf subs.
+8. **Hand off.** Path of `stack.md` and the first sub. Per sub: `/her:lazy <sub file>`, then `/her:to-pr write sub` (it self-verifies thin). Add `/her:metrics` before write for risky or perf subs.
 
 ## write
 
-1. **Facts first.** Branch, base, commits (`git log <base>..HEAD`), real size (`git diff --shortstat <base>...HEAD`, files count too), the sub file from `.scratch/` if one exists (planning aid only, never cited in the PR body), linked issue IDs from branch and commits, the judge table if `/her:judge` ran this session.
+1. **Facts first.** Branch, base, commits (`git log <base>..HEAD`), real size (`git diff --shortstat <base>...HEAD`, files count too), the sub file from `.scratch/` if one exists (planning aid only, never cited in the PR body), linked issue IDs from branch and commits, the metrics table if `/her:metrics` ran this session.
 2. **Ticket link.** Build it from the card ID in the branch or from what Sofia gives: `https://loop.zslippy.com/issue/<CARD>`. Confirm the card ID with her if it is not in the branch name. Never ship a bare `ML-14` / `DES2-xxx`.
-3. **Verify.** Apply `../judge/VERIFY.md` before writing any claim: every "N passed", "ruff clean", "expected output" in the PR comes from a command run now, in this session. No fresh evidence: run it, or leave the claim out and tell Sofia. Do this on its own, Sofia does not have to ask.
-   - Judge table from this session and no commits since: reuse its numbers, no rerun.
+3. **Verify.** Apply `../metrics/VERIFY.md` before writing any claim: every "N passed", "ruff clean", "expected output" in the PR comes from a command run now, in this session. No fresh evidence: run it, or leave the claim out and tell Sofia. Do this on its own, Sofia does not have to ask.
+   - Metrics table from this session and no commits since: reuse its numbers, no rerun.
    - No table (or commits landed after it): run the thin gate now. Project tests plus the lint/types checks CI runs (read CI config, Makefile, package scripts), whole target, read exit code and counts. No worktree, no before/after.
-   - Full `/her:judge` only if Sofia asks; suggest it when the sub is risky or perf.
+   - Full `/her:metrics` only if Sofia asks; suggest it when the sub is risky or perf.
    - Gate fails: report real numbers, claim stays out, fix goes back to `/her:lazy`.
 4. **Draft** with TEMPLATE.md for the PR level (facts, structure, QA commands). **kinebot-pdi exception:** when the repo has `.github/pull_request_template.md` containing "Validation Performed" and "Reviewer Context", structure comes from `kinebot-pdi.md` and that repo template, not TEMPLATE.md, except where `kinebot-pdi.md` differs (no pasted author QA output, no `N/A`, no diff stats in the body). Language: the language of the repo's recent PRs, English by default. Sub bodies stay direct and short; skip `Things worth knowing` unless TEMPLATE.md's bar is met. Package diagrams go on the proposal (ask Sofia if unsure). Rough prose is fine here; voice comes in step 5.
 5. **Humanizer.** Run `../humanizer/PASS.md` channel `pr-body` on the full body. VOICE.md is loaded through that channel. Same pass on `update` before `gh pr edit`.
@@ -61,7 +61,7 @@ Branch names, commit messages and ticket URLs: HER rule 9.
 7. **Never put local-only material in the PR body.** No `.scratch/` paths, no uncommitted specs, no local QA records, no "files on my disk" references. Related links must open for a reviewer on a fresh clone or on GitHub.
 8. **Save** to `.scratch/<feature-slug>/prs/<level>-<ID>.md` (or `.scratch/prs/<branch>.md` without a plan) and show it. The save path is agent-local; it is not mentioned inside the PR text.
 9. **Open** only after Sofia says yes: `gh pr create --draft --base <base> --title "<title>" --body-file <file>`. Every PR HER opens is a draft; only Sofia marks it ready for review. Never push or open without her yes.
-10. **Sofia never reviews or merges her own PRs** (HER rule 10). After open, hand off to a **teammate reviewer**: suggest who should review, add them on GitHub if Sofia asks, and put QA steps in the PR for **them** to run on the integrated branch. Never run `gh pr merge`, never `gh pr review --approve`, never merge the stack bottom-up for Sofia. Sub-PRs use label `evidence-skipped`; proposal/feat PRs need evidence from the reviewer, not from Sofia self-QA as approval.
+10. **Sofia never reviews or merges her own PRs** (HER rule 10). After open, hand off to a **teammate reviewer**: suggest who should review, add them on GitHub if Sofia asks, and put QA steps in the PR for **them** to run on the integrated branch. Never run `gh pr merge`, never `gh pr review --approve`, never merge the stack bottom-up for Sofia. Before naming a reviewer, and after any restack or fixup, suggest `/her:rodrigo` on the stack. Sub-PRs use label `evidence-skipped`; proposal/feat PRs need evidence from the reviewer, not from Sofia self-QA as approval.
 
 Title: see TEMPLATE.md Titles. Defaults: `feat: <ID> - <summary>`, `proposal: <ID> - <summary>`, `sub: <ID> - <summary>`. Lowercase type. Subs are never titled `feat:`.
 

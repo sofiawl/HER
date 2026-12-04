@@ -14,7 +14,7 @@ dashboard, no background process.
   `her logs`, the threaded `Executor`, `watch.py`, the CLI process spawning in
   `agents.py`, and the Ghostty or gnome-terminal launch.
 - Kept as plain Python helpers: plan validation, pre-flight checks, branch
-  rules, dirty-tree refusal, judge verdict parsing, the run ledger in
+  rules, dirty-tree refusal, metrics verdict parsing, the run ledger in
   `~/.her/runs/<id>/`.
 - The `fable` tier is gone. Risky decisions, final review and verdicts use
   `opus`.
@@ -30,14 +30,14 @@ dashboard, no background process.
 - Reviewer: a fresh read-only subagent after every writing step. First it
   checks the step against its task (spec), then quality. Verdict `approve` or
   `changes`. At most 3 fix rounds, then the step is blocked and goes to Sofia.
-- Judge: the `judge` skill as a read-only step at the end of each repo. A
+- Metrics: the `metrics` skill as a read-only step at the end of each repo. A
   `to-pr` step after it runs only on `ship`.
 
 ## Ledger
 
 `~/.her/runs/<id>/` holds `request.md`, `decisions.md`, `plan.json`,
 `state.json`, `steps/<sid>.md` (implementer report), `steps/<sid>.review.md`,
-`steps/<sid>.verdict.json` (judge) and `summary.md`. Writes are atomic. The
+`steps/<sid>.verdict.json` (metrics) and `summary.md`. Writes are atomic. The
 ledger is the memory: a new chat can resume a run from it.
 
 ## CLI (for the controller, not for Sofia)

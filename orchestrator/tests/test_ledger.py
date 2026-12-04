@@ -35,12 +35,12 @@ class ReadyStepsTest(unittest.TestCase):
             self.assertEqual(ids(ledger.ready_steps(run)), ["b", "r"])
 
 
-class JudgeGateTest(unittest.TestCase):
+class MetricsGateTest(unittest.TestCase):
     def plan(self, directory):
-        return make_plan([make_step("j", directory, skill="judge"),
+        return make_plan([make_step("j", directory, skill="metrics"),
                           make_step("pr", directory, skill="to-pr", depends_on=["j"])])
 
-    def judge(self, run, verdict):
+    def metrics(self, run, verdict):
         if verdict:
             run.verdict_path("j").write_text(json.dumps({"verdict": verdict, "why": "because"}))
         step = run.plan()["steps"][0]
@@ -50,29 +50,29 @@ class JudgeGateTest(unittest.TestCase):
     def test_ship_lets_to_pr_run(self):
         with tempfile.TemporaryDirectory() as directory:
             run = make_run(directory, self.plan(directory))
-            self.assertEqual(self.judge(run, "ship"), DONE)
+            self.assertEqual(self.metrics(run, "ship"), DONE)
             self.assertEqual(ids(ledger.ready_steps(run)), ["pr"])
 
     def test_fix_skips_to_pr_with_why(self):
         with tempfile.TemporaryDirectory() as directory:
             run = make_run(directory, self.plan(directory))
-            self.judge(run, "fix")
+            self.metrics(run, "fix")
             self.assertEqual(ledger.ready_steps(run), [])
-            self.assertEqual(run.step_state("pr")["reason"], "judge verdict: fix: because")
+            self.assertEqual(run.step_state("pr")["reason"], "metrics verdict: fix: because")
 
-    def test_missing_verdict_fails_the_judge(self):
+    def test_missing_verdict_fails_the_metrics(self):
         with tempfile.TemporaryDirectory() as directory:
             run = make_run(directory, self.plan(directory))
-            self.assertEqual(self.judge(run, None), FAILED)
+            self.assertEqual(self.metrics(run, None), FAILED)
             ledger.ready_steps(run)
             self.assertEqual(run.step_status("pr"), SKIPPED)
 
-    def test_judge_brief_names_the_verdict_path(self):
+    def test_metrics_brief_names_the_verdict_path(self):
         with tempfile.TemporaryDirectory() as directory:
             run = make_run(directory, self.plan(directory))
             text = ledger.brief(run, run.plan()["steps"][0])
             self.assertIn(str(run.verdict_path("j")), text)
-            self.assertIn("skills/judge/SKILL.md", text)
+            self.assertIn("skills/metrics/SKILL.md", text)
 
 
 class ReviewLoopTest(unittest.TestCase):

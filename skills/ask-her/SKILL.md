@@ -35,10 +35,14 @@ You don't need to remember every HER skill, ask this one instead.
 
 **produce code** (caveman)
 - `/her:lazy`: laziest senior dev, minimum code that works.
-- `/her:judge`: picks and measures the metrics that matter, before vs after, verification gate.
+- `/her:metrics`: did the numbers regress. Picks and measures the metrics that matter, before vs after, verification gate.
 - `/her:to-pr`: plans the PR stack (feat, proposal, subs of at most 750 changed lines) and writes each PR in Sofia's template and voice (write self-verifies thin).
-- `/her:pr-review`: GitHub PR review from an isolated worktree, inline comments in Sofia's review voice.
 - `/her:address-review`: triage open review threads on her PR, one-line replies, one commit per fix, push.
+
+**review** (adhd)
+- `/her:pr-review`: GitHub PR review of someone else's PR from an isolated worktree; runs rodrigo, architect and metrics in parallel, posts one review in Sofia's voice.
+- `/her:rodrigo`: is everything where the PR says it is. Read-only nitpick audit of a PR or stack: body claims vs diff, cohesion per PR, each head lint/tests clean, tests that pin behavior, silent fails. Fix per PR.
+- `/her:architect`: is the design and placement right. Layer map, stack routing, reuse, dead weight, size gate; on a plan, branch or PR. Returns findings, never posts.
 
 **optimization** (caveman)
 - `/her:caveman`: terse mode toggle.
@@ -59,7 +63,8 @@ Infra without a skill, never suggest as a fit: pxpipe, fast-jev-compaction (inst
 
 - **Idea to ship**: `/her:grill-me` to sharpen the idea, then `/her:debate` for
   trade-offs, then `/her:to-pr plan`, then `/her:lazy` per sub, then `/her:to-pr write`
-  (thin self-verify). Add `/her:judge` before write for risky or perf subs. Agent
+  (thin self-verify). Add `/her:metrics` before write for risky or perf subs.
+  After the PRs open or after a restack: `/her:rodrigo` on the stack. Agent
   may auto-fire `/her:grilling` when a plan-code decision is missing.
 - **Learning**: `/her:teach` for one concept (appends to `Efforts/On/Teach.md`).
 - **Course project (semester arc)**: `/her:master` for contract + milestones; `/her:lazy` only inside contract or logged escape.
@@ -68,6 +73,7 @@ Infra without a skill, never suggest as a fit: pxpipe, fast-jev-compaction (inst
 - **What did I do this week / weekly presentation**: `/her:recap`.
 - **Weekly checkpoint**: `/her:checkpoint`.
 - **Review someone else's PR**: `/her:pr-review <number>`.
+- **Check her own PR or stack before asking a reviewer**: `/her:rodrigo` (descriptions, cohesion, tests, silent fails), `/her:architect` (design and placement), `/her:metrics` (numbers). Pick by the question: is it where the PR says, is it in the right place, did it regress.
 - **Answer feedback on her PR**: `/her:address-review <number>` (or current branch PR).
 - **Context overload**: paste the other session link into a new chat; `/her:caveman` or `/her:adhd` for reply shape.
 - **Cross-session memory**: `/her:memory install` once; hooks capture project work.

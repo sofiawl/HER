@@ -35,7 +35,7 @@ One row per candidate result. Every number in the final report must come from a 
 |---|---|---|---|---|---|---|
 
 Rules:
-- Read the number from the source in this session (see `../judge/VERIFY.md`). If you computed it (mean, share, delta), write the command next to it.
+- Read the number from the source in this session (see `../metrics/VERIFY.md`). If you computed it (mean, share, delta), write the command next to it.
 - A number without a baseline or target is a weak claim. Find the comparison (previous method, threshold, ground truth, product requirement).
 - Record sample size. A result on 3 videos is a lead, not a finding.
 

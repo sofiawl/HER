@@ -9,7 +9,7 @@ argument-hint: "[start date] [end date]"
 
 Mode: professor.
 
-Reference files: `template.html` (theme, fonts, logo, layout and one example of each block), `../recap/collect.py` (deterministic collector), `../judge/VERIFY.md` (verification gate). Last good example: `~/Downloads/03-12_checkpoint_sofia.html`.
+Reference files: `template.html` (theme, fonts, logo, layout and one example of each block), `../recap/collect.py` (deterministic collector), `../metrics/VERIFY.md` (verification gate). Last good example: `~/Downloads/03-12_checkpoint_sofia.html`.
 
 ## Inputs
 
@@ -65,7 +65,7 @@ Plus, when she has any: **Dúvidas para discutir**, grouped by person ("Com o Vi
 2. **Propose in chat.** Before writing any HTML, send the full proposal with `send_to_user` (or plainly when that tool is missing): for each section the type, the 3 KPI tiles, the Objetivo / Status / Bloqueio lines, the extra lines its type requires, the evidence image if any, and the source of every number. Then Cards parados, Dúvidas para discutir, and a numbered list of gaps (a number you could not verify, a card whose state disagrees with git, an item you are not sure she wants). **Stop and wait for her OK.** Her edits win.
 3. **Build.** Copy `template.html` to `~/Downloads/<dd-mm>_checkpoint_sofia.html` (end date). Replace the `{{...}}` placeholders and the example sections. Sections use `style="order:N"` in reading order; the script balances the two columns. Evidence images go inline as base64 JPEG, cropped to what proves the claim (check with PIL; `img.ev` crops to 280 px from the top).
 4. **Look at it.** `html_preview` at width 1560 (or headless Chrome). Fix cut images, empty blocks, wrong order.
-5. **Number check.** One `sonnet` subagent that did not write the page re-reads every number, date, PR number and card state against the sources (`../judge/VERIFY.md`) and lists mismatches. Fix them, then `grep -nP '[\x{2013}\x{2014}]|[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}]'` on the file returns nothing.
+5. **Number check.** One `sonnet` subagent that did not write the page re-reads every number, date, PR number and card state against the sources (`../metrics/VERIFY.md`) and lists mismatches. Fix them, then `grep -nP '[\x{2013}\x{2014}]|[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}]'` on the file returns nothing.
 6. **Hand back.** File path, sections, what the check fixed, open points. Iterate on her edits in place. Do not commit or post anything.
 
 ## Hard rules

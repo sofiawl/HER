@@ -101,4 +101,4 @@ Copy the template's items. Tick only what is true of this diff (focused, no secr
 
 ## Verify
 
-`../judge/VERIFY.md` still applies to every claim in the body. Because Validation is a reviewer checklist, the author's gate run is not pasted in. Run the gate for Sofia's own confidence and mention the result in chat, not in the PR.
+`../metrics/VERIFY.md` still applies to every claim in the body. Because Validation is a reviewer checklist, the author's gate run is not pasted in. Run the gate for Sofia's own confidence and mention the result in chat, not in the PR.

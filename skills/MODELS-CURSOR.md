@@ -31,7 +31,7 @@ Do **not** spread jobs evenly across vendors. Prefer **Grok** whenever the chore
 | `claude-opus-5-thinking-high` | No | — | Not on allowlist |
 | `claude-fable-5-1-thinking-high` | Policy gate | — | Accept policy in UI |
 
-Orchestrator `plan.json` `model` must be an OK slug. **`lazy` / `judge` implement steps:** default `grok-4.7-high-fast`. **`to-pr write` / report `.tex`+humanizer:** `claude-sonnet-5-5-high`.
+Orchestrator `plan.json` `model` must be an OK slug. **`lazy` / `metrics` implement steps:** default `grok-4.7-high-fast`. **`to-pr write` / report `.tex`+humanizer:** `claude-sonnet-5-5-high`.
 
 ## Tier defaults (only when no job row matches)
 
@@ -48,16 +48,19 @@ Orchestrator `plan.json` `model` must be an OK slug. **`lazy` / `judge` implemen
 |---|---|---|
 | Fetch PR metadata, threads, reviews, diff stats | `grok-4.7-high-fast` | `composer-2.5-fast` |
 | `git diff --shortstat`, branch create, stack table updates | `grok-4.7-high-fast` | `composer-2.5-fast` |
-| Judge: detect stack/tools, worktree + deps setup | `grok-4.7-high-fast` | `composer-2.5-fast` |
+| Metrics: detect stack/tools, worktree + deps setup | `grok-4.7-high-fast` | `composer-2.5-fast` |
 | Handoff: repo state, open PRs, processes | `grok-4.7-high-fast` | `composer-2.5-fast` |
 | Lazy: mechanical multi-file edits, installs, versions | `grok-4.7-high-fast` | `composer-2.5-fast` |
 | to-pr: map diff, QA commands, run thin gate | `grok-4.7-high-fast` | `claude-sonnet-5-5-high` |
 | pr-review: read changed files vs checklist | `grok-4.7-high-fast` | `claude-sonnet-5-5-high` |
 | pr-review: run PR QA steps in worktree | `grok-4.7-high-fast` | `gpt-5.6-sol-medium` |
+| rodrigo: Pass A claims/cohesion, Pass B tests/silent fails | `grok-4.7-high-fast` | `claude-sonnet-5-5-high` |
+| rodrigo: worktree per sub head, lint, format, tests | `grok-4.7-high-fast` | `gpt-5.6-sol-medium` |
+| architect: placement and reuse pass, deep pass commands | `grok-4.7-high-fast` | `claude-sonnet-5-5-high` |
 | Lazy: codebase search (ladder rung 2) | `grok-4.7-high-fast` | `claude-sonnet-5-5-high` |
 | address-review: large thread fix | `grok-4.7-high-fast` | `gpt-5.6-sol-medium` |
-| Judge: correctness metrics (tests, lint, types), interpret | `grok-4.7-high-fast` | `gpt-5.6-sol-medium` |
-| Judge: timing metrics (sequential, never parallel) | `grok-4.7-high-fast` | `claude-sonnet-5-5-high` |
+| Metrics: correctness metrics (tests, lint, types), interpret | `grok-4.7-high-fast` | `gpt-5.6-sol-medium` |
+| Metrics: timing metrics (sequential, never parallel) | `grok-4.7-high-fast` | `claude-sonnet-5-5-high` |
 | Research: last30days run, build spike | `grok-4.7-high-fast` | `claude-sonnet-5-5-high` |
 | Grill / grill-me / grilling: read code for fact | `grok-4.7-high-fast` | `claude-sonnet-5-5-high` |
 | Debate: check factual claim | `grok-4.7-high-fast` | `claude-sonnet-5-5-high` |
@@ -75,14 +78,17 @@ Orchestrator `plan.json` `model` must be an OK slug. **`lazy` / `judge` implemen
 | to-pr: final stack/diff review before open | `claude-opus-5-5-medium` | main |
 | Report: rank + steelman Main results | `claude-opus-5-5-medium` | main |
 | pr-review: draft inline + summary (ISSUE vs SUGGESTION) | `claude-opus-5-5-medium` | `claude-sonnet-5-5-high` |
-| Judge: verdict (risky change) | `claude-opus-5-5-medium` | main |
+| pr-review: posting gate, merge and dedupe layer findings | `claude-opus-5-5-medium` | `claude-sonnet-5-5-high` |
+| rodrigo: rank, dedupe, assign each fix to a PR | `claude-opus-5-5-medium` | main |
+| architect: verdict (fits, rethink, rework, split) | `claude-opus-5-5-medium` | main |
+| Metrics: verdict (risky change) | `claude-opus-5-5-medium` | main |
 | Lazy: multi-file design | `claude-opus-5-5-medium` | main |
 | Lazy: final review (risky diff) | `claude-opus-5-5-medium` | main |
 | Debate: steelman costly option | `claude-opus-5-5-medium` | main |
 | Research: heavy synthesis | `claude-opus-5-5-medium` | main |
 | address-review: optional final pass (many threads) | `claude-opus-5-5-medium` | main |
 | `/her:her` orchestrator: step review | `claude-opus-5-5-medium` | main |
-| Judge: normal verdict | main | — |
+| Metrics: normal verdict | main | — |
 | Lazy: small change | main | — |
 | pr-review: post review (`gh api`) | main | — |
 | address-review: dismiss/fix small thread | main | — |

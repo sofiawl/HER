@@ -93,7 +93,7 @@ Update milestone checklist in `LEARNING.md`. Append gate + build summary to `led
 
 ### 3c. Soft integration check
 
-If the project has tests or a run script, run the same command she would demo with; report evidence (exit code). Not `/her:judge` unless she asks for metrics.
+If the project has tests or a run script, run the same command she would demo with; report evidence (exit code). Not `/her:metrics` unless she asks for metrics.
 
 ## 4. Deadline escape
 
@@ -127,7 +127,7 @@ Offer retake after she runs teach on gaps.
 | Tier dispute | `debate` | One tier line |
 | Gate | `teach` | Same check discipline |
 | Build | `lazy` | Contract-bound |
-| Metrics | `judge` | Only on request |
+| Metrics | `metrics` | Only on request |
 | Deadline | `lazy` | Logged escape |
 
 ## Rules

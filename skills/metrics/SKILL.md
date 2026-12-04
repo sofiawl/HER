@@ -1,10 +1,10 @@
 ---
-name: judge
-description: Evaluate a change with the metrics that matter for this project, measured before (base branch) and after (current changes) under the same conditions, then give a verdict (ship, fix first, needs discussion). Use when Sofia says "judge", "/her:judge", "evaluate metrics", "measure this", "benchmark before and after", "did this regress", "is it ready", or before /her:to-pr. Picks metrics from the stack (tests, coverage, latency p50/p95, throughput, memory, bundle size, build time, query count, cold start, lint/type errors, accessibility) and asks when in doubt. Enforces the verification gate.
+name: metrics
+description: Evaluate a change with the metrics that matter for this project, measured before (base branch) and after (current changes) under the same conditions, then give a verdict (ship, fix first, needs discussion). Use when Sofia says "metrics", "/her:metrics", "evaluate metrics", "measure this", "benchmark before and after", "did this regress", "is it ready", or before /her:to-pr. Picks metrics from the stack (tests, coverage, latency p50/p95, throughput, memory, bundle size, build time, query count, cold start, lint/type errors, accessibility) and asks when in doubt. Enforces the verification gate. Measures numbers only, not a design review (that is /her:architect) and not a description or test audit (that is /her:rodrigo).
 argument-hint: "[base branch, default main] [metric hints]"
 ---
 
-# /her:judge
+# /her:metrics
 
 Mode: caveman.
 
@@ -36,11 +36,11 @@ Any doubt (unclear which metric matters, no tooling exists, measurement is costl
 
 Same machine, same commands, same inputs, same env for both sides.
 
-- BEFORE: prefer a temporary worktree of the base: `git worktree add ../<repo>-judge-base <base>`, install deps there if needed, run. Fallback `git stash` only if a worktree is impossible, and restore with `git stash pop` right after.
+- BEFORE: prefer a temporary worktree of the base: `git worktree add ../<repo>-metrics-base <base>`, install deps there if needed, run. Fallback `git stash` only if a worktree is impossible, and restore with `git stash pop` right after.
 - AFTER: run in the current tree with current changes.
 - Noisy metrics (latency, throughput, memory, build time): warm up once, then at least 5 runs per side. Report the median, note the spread.
 - Deterministic metrics (tests, lint, bundle size, query count): one run per side.
-- Cleanup: `git worktree remove ../<repo>-judge-base`. Confirm the working tree matches its state before judge ran.
+- Cleanup: `git worktree remove ../<repo>-metrics-base`. Confirm the working tree matches its state before metrics ran.
 
 ## 4. Verification gate
 
@@ -72,6 +72,10 @@ Evidence: <commands run, exit codes>
 
 Coverage under 80%: FAIL for new code, WARN if it only fails to raise a legacy low baseline.
 
+## As a pr-review layer
+
+Called by `/her:pr-review` on a single or stack-top PR: base = the PR base branch, AFTER = the review worktree, BEFORE = a worktree of the base. Never ask Sofia; pick the 2-3 metrics from what CI runs. Return the table and the overall line to pr-review, do not post. A FAIL row becomes an **ISSUE** candidate there.
+
 ## Headless
 
 Prompt says it runs headless under the HER orchestrator: never ask Sofia (no AskUserQuestion, no quiz). Take metric choices from the `decisions.md` path in the prompt. A needed decision missing: end with `BLOCKED: needs Sofia: <decision>`.
@@ -80,7 +84,7 @@ Write the verdict JSON to the path given in the prompt: `{"verdict": "ship|fix|n
 
 ## Next
 
-Verdict ship: suggest `/her:to-pr`, and pass the table to it. Otherwise: list fixes, suggest `/her:lazy` for them, rerun judge. Never treat judge as permission for Sofia to self-merge (HER rule 10); a teammate merges after review and QA on the integration branch.
+Verdict ship: suggest `/her:to-pr`, and pass the table to it. Otherwise: list fixes, suggest `/her:lazy` for them, rerun metrics. Never treat metrics as permission for Sofia to self-merge (HER rule 10); a teammate merges after review and QA on the integration branch.
 
 ## Subagents
 

@@ -13,7 +13,7 @@ argument-hint: "<kinebot-research folder> [purpose or report slug]"
 
 Mode: professor.
 
-Reference files: `RESULTS.md` (finding and ranking results), `STYLE.md` (LaTeX and voice), `SKELETON.tex` (starting file), `../judge/VERIFY.md` (verification gate).
+Reference files: `RESULTS.md` (finding and ranking results), `STYLE.md` (LaTeX and voice), `SKELETON.tex` (starting file), `../metrics/VERIFY.md` (verification gate).
 
 ## Inputs
 

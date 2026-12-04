@@ -7,7 +7,7 @@ from .repo import dirty_files, git_root, resolved
 from .config import TIERS
 from .skills import catalog, catalog_text
 
-PER_REPO_SKILLS = ("judge", "to-pr")
+PER_REPO_SKILLS = ("metrics", "to-pr")
 CARD_PATTERN = re.compile(r"[A-Z][A-Z0-9]*-[0-9]+")
 
 PLAN_SCHEMA = {
@@ -126,10 +126,10 @@ def guide_text(config):
         "  question, the answer and why. Every brief includes that file.",
         "- plan.json `decisions` must be empty, or only list decisions already settled in decisions.md.",
         "- Pick the cheapest tier that can do each step and the model that fits the step type best.",
-        "  Use `grok-4.7-high-fast` for lazy/judge/to-pr QA implement steps. Use `claude-sonnet-5-5-high`",
+        "  Use `grok-4.7-high-fast` for lazy/metrics/to-pr QA implement steps. Use `claude-sonnet-5-5-high`",
         "  only for Sofia voice (PR/report humanizer) and report ledger rows. Use `opus` for risky",
         "  decisions, orchestrator step review, synthesis, and PR review verdict drafting.",
-        "- `judge` and `to-pr` run once per repo, with cwd set to that repo and no other repo in",
+        "- `metrics` and `to-pr` run once per repo, with cwd set to that repo and no other repo in",
         "  add_dirs. When more than one repo has `to-pr` steps, add a final step that links the",
         "  companion PRs to each other.",
         "- `skill` is a skill name from the list, or null when no skill fits. When a step needs a",
@@ -141,7 +141,9 @@ def guide_text(config):
         "- `writes` is true only when the step edits files. Steps never commit, push or open PRs",
         "  unless the request explicitly asks for it.",
         "- `depends_on` lists step ids whose report this step needs. End code-changing pipelines",
-        "  with a `judge` step. A `to-pr` step after a judge step is skipped unless the verdict is ship.",
+        "  with a `metrics` step. A `to-pr` step after a metrics step is skipped unless the verdict is ship.",
+        "- Do not plan `rodrigo` or `pr-review` as steps: the controller runs `rodrigo` itself after",
+        "  PRs open and after any restack or fixup, and `pr-review` is for other people's PRs.",
         "- A writing step whose cwd is a git repo must set `branch`. Name new branches per HER rule 9;",
         "  an existing branch (e.g. an open PR) keeps its name. `her check` never validates names.",
         "  `her begin` checks it out, creating it from the repo `base` (default main) when missing.",
@@ -269,10 +271,10 @@ def _preflight_problems(plan, config):
 
 def warnings(plan, config):
     found = []
-    if not any(step.get("skill") == "judge" for step in plan.get("steps", [])) and any(
+    if not any(step.get("skill") == "metrics" for step in plan.get("steps", [])) and any(
         step.get("writes") for step in plan.get("steps", [])
     ):
-        found.append("the plan changes code but has no judge step")
+        found.append("the plan changes code but has no metrics step")
     return found
 
 

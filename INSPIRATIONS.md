@@ -4,7 +4,7 @@ Projects that shaped HER. Some we rewrote into skills. Some we looked at and lef
 
 | Source | What it is | Where it shows up in HER |
 |---|---|---|
-| [obra/superpowers](https://github.com/obra/superpowers) | Agentic skills framework and software methodology | `judge/VERIFY.md`, shared with `/her:to-pr` |
+| [obra/superpowers](https://github.com/obra/superpowers) | Agentic skills framework and software methodology | `metrics/VERIFY.md`, shared with `/her:to-pr` |
 | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | Think like the laziest senior in the room | `/her:lazy` |
 | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | Codebase as a queryable knowledge graph | Not used (overlaps Understand-Anything) |
 | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Terse agent talk; engine/proxy are BSL, we only use the skill idea | `/her:caveman` |

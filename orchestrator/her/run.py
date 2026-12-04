@@ -172,10 +172,10 @@ def _skip_reason(run, steps, step):
     if step.get("skill") != "to-pr":
         return None
     for dep in step.get("depends_on", []):
-        if steps[dep].get("skill") == "judge" and run.step_status(dep) == DONE:
+        if steps[dep].get("skill") == "metrics" and run.step_status(dep) == DONE:
             verdict, why = read_verdict(run.verdict_path(dep))
             if verdict != "ship":
-                return f"judge verdict: {verdict}: {why}"
+                return f"metrics verdict: {verdict}: {why}"
     return None
 
 
@@ -240,7 +240,7 @@ def brief(run, step, note=None):
     if deps:
         lines += ["", "## Reports of earlier steps (read them first)"]
         lines += [f"- {dep}: {run.step_output(dep)}" for dep in deps]
-    if step.get("skill") == "judge":
+    if step.get("skill") == "metrics":
         lines += [
             "", "## Verdict file",
             f"Write your verdict to {run.verdict_path(step['id'])} as JSON with the keys `verdict`",
@@ -291,7 +291,7 @@ def finish(run, step, status, report):
     if status == "FAILED":
         run.record(sid, status=FAILED, reason=report_status(report)[1] or "implementer failed")
         return FAILED
-    if step.get("skill") == "judge":
+    if step.get("skill") == "metrics":
         verdict, why = read_verdict(run.verdict_path(sid))
         if verdict not in VERDICTS:
             run.record(sid, status=FAILED, reason=why)

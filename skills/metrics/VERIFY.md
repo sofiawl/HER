@@ -1,6 +1,6 @@
 # HER verification gate
 
-Shared by `/her:judge` and `/her:to-pr`. Read and apply before any claim that work is done, fixed, passing or ready.
+Shared by `/her:metrics` and `/her:to-pr`. Read and apply before any claim that work is done, fixed, passing or ready.
 
 ## The law
 

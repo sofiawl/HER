@@ -68,10 +68,10 @@ class ValidationTest(unittest.TestCase):
             plan = make_plan([make_step("a", repo, writes=True)], repos=[{"name": "r", "path": str(repo)}])
             self.assertIn("step a: writes in a git repo, declare branch", problems(plan))
 
-    def test_judge_rejects_another_repo_in_add_dirs(self):
+    def test_metrics_rejects_another_repo_in_add_dirs(self):
         with tempfile.TemporaryDirectory() as directory:
             one, two = git_repo(directory, "one"), git_repo(directory, "two")
-            step = make_step("j", one, skill="judge", add_dirs=[str(two)])
+            step = make_step("j", one, skill="metrics", add_dirs=[str(two)])
             repos = [{"name": "one", "path": str(one)}, {"name": "two", "path": str(two)}]
             found = problems(make_plan([step], repos=repos))
             self.assertTrue(any("runs once per repo" in p for p in found), found)
@@ -91,11 +91,11 @@ class ValidationTest(unittest.TestCase):
 
 
 class WarningTest(unittest.TestCase):
-    def test_writing_plan_without_judge_warns(self):
+    def test_writing_plan_without_metrics_warns(self):
         with tempfile.TemporaryDirectory() as directory:
             plan = make_plan([make_step("a", directory, writes=True)])
             self.assertEqual(len(warnings(plan, Config())), 1)
-            plan["steps"].append(make_step("j", directory, skill="judge"))
+            plan["steps"].append(make_step("j", directory, skill="metrics"))
             self.assertEqual(warnings(plan, Config()), [])
 
 

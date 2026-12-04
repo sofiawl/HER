@@ -30,11 +30,11 @@ These apply in every session and every repo, on top of any HER skill.
    - Prefer the cheapest slug in the tier that can do the chore. If it fails or comes back thin, go up one HER tier (or a stronger slug in-tier); do not retry the same slug blindly.
    - Independent chores go out in one message, in parallel. Never run timing benchmarks in parallel, they skew each other.
    - Each prompt stands alone: goal, exact paths, what to return and in what shape, HER rules 2 and 3, and "do not commit, push or install unless told".
-   - A subagent's report is a claim, not evidence: inspect its diff and rerun its checks (`skills/judge/VERIFY.md`).
+   - A subagent's report is a claim, not evidence: inspect its diff and rerun its checks (`skills/metrics/VERIFY.md`).
    - Skip delegation for chores of about 3 tool calls or fewer; do them inline.
    - When launching, tell Sofia in one line which agents run on which model and why.
 7. **Autolearn from corrections.** When Sofia corrects how a HER skill or these rules behaved (she says it did the wrong thing, or she states a preference about how it should work), name the skill or rule at fault and propose a concrete patch to its file in chat as a short diff. Never write it before she says yes; if she says no or ignores it, drop it. Not a trigger: writing-check fixes to her own English, corrections of the task's content (a bug, a wrong fact, a naming choice), and one-off wishes for this task only. Never create a new skill for this, only edit the existing skill or this file.
-8. **Uncertain decisions → grilling.** When work is blocked on Sofia's judgment (not a fact you can look up): outside plan-code, suggest with `HER fit: /her:grilling, <why>` and wait. Inside plan-code flows (`grill-me`, `grilling`, `debate`, `lazy`, `to-pr`, `judge`, `pr-review`, `address-review`), auto-fire `/her:grilling` to clear the missing decision, then continue. Do not auto-fire `/her:grill-me` (user-only). Do not interview when a Read/Grep/subagent can answer.
+8. **Uncertain decisions → grilling.** When work is blocked on Sofia's judgment (not a fact you can look up): outside plan-code, suggest with `HER fit: /her:grilling, <why>` and wait. Inside plan-code flows (`grill-me`, `grilling`, `debate`, `lazy`, `to-pr`, `metrics`, `pr-review`, `address-review`), auto-fire `/her:grilling` to clear the missing decision, then continue. Do not auto-fire `/her:grill-me` (user-only). Do not interview when a Read/Grep/subagent can answer.
 9. **Commits and branches.** `/her:lazy`, `/her:to-pr`, and `/her:address-review` follow this.
    - One commit per logical change, committed as you go. A fix plus its tests is one commit; a later commit that only adds tests is `test:`.
    - Branch names: `<type>/<CARD>_<short_name>`, words joined with `_`, never `-` (e.g. `fix/ML-88_static_repetition_score`, `feat/DES2-213_nAIosh`, `proposal/DES2-238_nAIosh_on_demand`, `sub/ML-184_naiosh_contracts`). The only hyphen is the one inside the card ID. Stacked PRs: `feat/` and `proposal/` hold one empty commit each, all code goes in `sub/` branches (see `/her:to-pr`).
@@ -62,8 +62,8 @@ Group map:
 | learn | teach | professor |
 | research | research, report | professor |
 | plan code | grill-me, grilling, debate | professor |
-| produce code | lazy, to-pr, judge, address-review | caveman |
-| review | pr-review | adhd |
+| produce code | lazy, to-pr, metrics, address-review | caveman |
+| review | pr-review, rodrigo, architect | adhd |
 | optimization | caveman | caveman |
 | unbloat | adhd, memory | adhd |
 | orchestrate | her | adhd |

@@ -42,6 +42,8 @@ fi
 
 mkdir -p "$CURSOR_SKILLS_DIR"
 
+find "$CURSOR_SKILLS_DIR" -maxdepth 1 -name "her-*" -xtype l -delete 2>/dev/null || true
+
 for skill_dir in "$HER_SKILLS_DIR"/*/; do
   if [[ ! -f "$skill_dir/SKILL.md" ]]; then
     continue

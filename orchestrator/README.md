@@ -48,7 +48,7 @@ state.json                # Run and step state
 steps/
   <step-id>.md            # Implementer report
   <step-id>.review.md     # Last review
-  <step-id>.verdict.json  # Judge verdict
+  <step-id>.verdict.json  # Metrics verdict
 summary.md                # Final summary
 ```
 

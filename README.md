@@ -33,10 +33,12 @@ Modes per skill: **professor**, **caveman**, **adhd**. Session toggles: `/her:ca
 | plan | `/her:grilling` | professor | Model-fired rounds when a decision is stuck |
 | plan | `/her:debate` | professor | Argue until there is a real decision |
 | produce | `/her:lazy` | caveman | Least code that works |
-| produce | `/her:judge` | caveman | Before/after metrics, ship or fix |
+| produce | `/her:metrics` | caveman | Before/after metrics, ship or fix |
 | produce | `/her:to-pr` | caveman | Stack plan + PR bodies in my voice |
 | produce | `/her:address-review` | caveman | Fix open review threads on my PR, push, one-line reply |
-| review | `/her:pr-review` | adhd | Review someone else's GitHub PR (not mine) |
+| review | `/her:pr-review` | adhd | Review someone else's GitHub PR (not mine): runs rodrigo, architect, metrics, posts one review |
+| review | `/her:rodrigo` | adhd | Nitpick audit of a PR or stack: claims vs diff, cohesion, tests, silent fails |
+| review | `/her:architect` | adhd | Design and placement on a plan, branch or PR |
 | optimize | `/her:caveman` | caveman | Terse mode on |
 | unbloat | `/her:adhd` | adhd | Next-action-first mode on |
 | unbloat | `/her:memory` | adhd | Install and wire ai-memory |
@@ -48,15 +50,15 @@ Lost? `/her:ask-her`.
 ## How I usually run it
 
 - Bigger than one skill: `/her <what to do>` (grill here, plan, fresh subagent per step, reviewer after writing steps).
-- Idea to ship by hand: `/her:grill-me` → `/her:debate` if needed → `/her:to-pr plan` → `/her:lazy` per sub → `/her:to-pr write` (add `/her:judge` when the risk is real).
+- Idea to ship by hand: `/her:grill-me` → `/her:debate` if needed → `/her:to-pr plan` → `/her:lazy` per sub → `/her:to-pr write` (add `/her:metrics` when the risk is real).
 - Learn something I want to keep: `/her:teach`.
 - Research: `/her:research`; write-up: `/her:report`.
-- Their PR: `/her:pr-review`. My PR feedback: `/her:address-review`.
+- Their PR: `/her:pr-review`. My stack before a reviewer: `/her:rodrigo` (plus `/her:architect`, `/her:metrics`). My PR feedback: `/her:address-review`.
 - Cross-session project memory: `/her:memory install` once. To resume another chat, paste its link into the new session.
 
 ## Install (this machine)
 
-Source: `~/HER`. Version: `.claude-plugin/plugin.json` (**0.5.0**).
+Source: `~/HER`. Version: `.claude-plugin/plugin.json` (**0.6.0**).
 
 ```bash
 # Claude Code
