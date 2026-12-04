@@ -5,7 +5,7 @@ The look comes from `template.html` (based on the Kinebot product decks): a fixe
 ## Slide anatomy
 
 - `.sh` header: `.kicker` numbered by section ("02 · Método") and `h2` with the finding, plus an optional `small` grey subtitle for the qualifier.
-- Content starts at top 160 px and ends above the 52 px footer (about 640 px tall, 1472 px wide).
+- Content starts at top 160 px and ends above the 52 px footer (about 640 px tall, 1472 px wide). Size image grids by height: three rows of 16:9 frames fit at about 300 px wide, wider frames run under the footer.
 - `.foot`: logo, deck name, key hints, mode and counter. Nothing else.
 - Reveal order: every block has `class="an" data-i="N"`; same N appears together. Diagrams and charts animate per group.
 
