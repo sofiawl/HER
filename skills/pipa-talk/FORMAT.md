@@ -1,0 +1,36 @@
+# Default format
+
+The look comes from `template.html` (based on the Kinebot product decks): a fixed 1600x900 stage scaled to the window, Lato and JetBrains Mono, blue palette (`--p500` #002FBB, `--p800` #00144F), orange for risk (`--or700`), green for right answers (`--ok`), a light gradient background. Copy it, replace the example slides and delete the blocks the deck type does not use (see the type table in `SKILL.md`). Do not mix in another deck's CSS.
+
+## Slide anatomy
+
+- `.sh` header: `.kicker` numbered by section ("02 · Método") and `h2` with the finding, plus an optional `small` grey subtitle for the qualifier.
+- Content starts at top 160 px and ends above the 52 px footer (about 640 px tall, 1472 px wide).
+- `.foot`: logo, deck name, key hints, mode and counter. Nothing else.
+- Reveal order: every block has `class="an" data-i="N"`; same N appears together. Diagrams and charts animate per group.
+
+## Blocks
+
+| Block | Use | Markup |
+|---|---|---|
+| Cover | Question as title, the key word in `span` blue, one sub line, 3 or 4 chips, a small drawing on the right | `.title-slide`, `.title-wrap`, `svg.hero` |
+| Side cards + chart | A finding with one hero number | `.side` (470 px) with `.card` holding `.kv` and `.kl`, then `.warn` or `.gc` cards; `.chartbox` on the right with `.legend` right above the `svg` |
+| Diagram | Method, pipeline, who sees what | `svg.dg` filled by `renderDiagram(id, {boxes, edges})`; box kinds `web`, `api`, `db`, `ai`, `ok`, `err`, `note`, `box` (group) |
+| Example | The running example | `.side` with the score, `.card` with `table.extable` (Referência vs each source, `td.ok` and `td.no`) |
+| Example tie | One line on a later slide | `.card.ex` with `h3` tag "No exemplo" |
+| Image grid | Real frames side by side | `.card` with `.fgrid`, captions `figcaption.ok` / `.bad` |
+| Closing: proposal | Research and decision decks | `.side` "O que sabemos" with two `.kv.sm` cards, `.prop` dark card with numbered `.it` rows |
+| Closing: takeaways | Explainer, training, product | `.cards3` with three ideas, a `.gc` card with where to see more |
+| Closing: next steps | Status | `.steps` rows with `.sc.done`, `.now`, `.next`, `.block`, owner and date |
+
+## Charts
+
+- `groupedCols(id, {labels, series, max, ref, refN, refLabel})` draws grouped columns at 960x560. A reference line (`ref`) spans the first `refN` groups only when it applies only to them.
+- Values on top of the bars, axis labels in plain words, legend in HTML above the svg.
+- Gray for the baseline (chance, most common answer, the current system), blue for the thing being proposed, orange only for risk.
+
+## Text
+
+- Title up to about 12 words. Card text up to about 25 words. Words per slide under 60 outside charts.
+- One hero number per slide in `.kv`; unit or "of what" right below it.
+- Units after a space, decimal comma, `→` for before and after, `x` for versus in numbers.
