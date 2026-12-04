@@ -136,6 +136,11 @@ svg text { font-family: var(--sans); white-space: pre; }
 .vplayer.paused .vplay { display: block; }
 .vplayer.missing .vplay, .vplayer.missing .vfull, .vplayer.missing .vctl { display: none; }
 .vctl { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 36px 10px 8px; background: linear-gradient(to top, rgba(0,0,0,.7), rgba(0,0,0,0)); opacity: 0; transition: opacity .25s; }
+.vplayer:fullscreen { border-radius: 0; width: 100vw; height: 100vh; }
+.vplayer:fullscreen video { width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; }
+.vplayer:fullscreen .vctl { padding: 60px 24px 18px; }
+.vplayer:fullscreen .vmarks button { height: 28px; font-size: 13px; padding: 0 12px; }
+.vplayer:fullscreen .vbar .vt { font-size: 14px; }
 .vplayer:hover .vctl, .vplayer:hover .vfull, .vplayer:focus-within .vctl, .vplayer:focus-within .vfull { opacity: 1; }
 .vbar { display: flex; align-items: center; gap: 8px; color: #fff; }
 .vbar button { flex: none; height: 26px; min-width: 28px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: #fff; font: 700 12px var(--sans); cursor: pointer; }
@@ -469,7 +474,7 @@ svg text { font-family: var(--sans); white-space: pre; }
 		v.addEventListener('error', function () { p.classList.add('missing'); });
 		Array.prototype.forEach.call(v.querySelectorAll('source'), function (s) { s.addEventListener('error', function () { p.classList.add('missing'); }); });
 		p.querySelector('[data-act=slow]').addEventListener('click', function (e) { v.playbackRate = v.playbackRate === 1 ? 0.5 : 1; e.target.textContent = v.playbackRate === 1 ? '1x' : '0,5x'; });
-		p.querySelector('[data-act=full]').addEventListener('click', function () { if (v.requestFullscreen) v.requestFullscreen(); });
+		p.querySelector('[data-act=full]').addEventListener('click', function () { if (document.fullscreenElement === p) document.exitFullscreen(); else if (p.requestFullscreen) p.requestFullscreen(); });
 		range.addEventListener('input', function () { if (v.duration) v.currentTime = range.value / 1000 * v.duration; });
 		v.addEventListener('click', function () { if (v.paused) v.play(); else v.pause(); });
 		p.querySelector('.vplay').addEventListener('click', function () { v.play(); });
