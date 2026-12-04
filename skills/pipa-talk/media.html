@@ -1,21 +1,22 @@
 <style>
-.vplayer { background: transparent; border-radius: 12px; overflow: hidden; position: relative; }
+.vplayer { position: relative; border-radius: 12px; overflow: hidden; background: #000; }
 .vplayer video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
-.vplayer .vmissing { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 16 / 9; display: none; align-items: center; justify-content: center; text-align: center; padding: 20px; color: #fff; font: 700 14px/1.4 var(--sans); background: #00144F; }
+.vplayer .vmissing { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; padding: 20px; color: #fff; font: 700 14px/1.4 var(--sans); background: #00144F; }
 .vplayer.missing .vmissing { display: flex; }
-.vfull { position: absolute; top: 10px; right: 10px; z-index: 2; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 8px; background: rgba(0,0,0,.35); cursor: pointer; opacity: .85; }
-.vfull:hover { opacity: 1; background: rgba(0,0,0,.55); }
-.vplay { position: absolute; left: 50%; top: 0; aspect-ratio: auto; width: 64px; height: 64px; margin: calc((100% * 9 / 16 - 64px) / 2) 0 0 -32px; border-radius: 50%; background: rgba(0,20,79,.7); cursor: pointer; display: none; }
+.vfull { position: absolute; top: 10px; right: 10px; z-index: 3; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 8px; background: transparent; cursor: pointer; opacity: 0; transition: opacity .25s; filter: drop-shadow(0 1px 3px rgba(0,0,0,.6)); }
+.vplay { position: absolute; left: 50%; top: 50%; z-index: 2; width: 64px; height: 64px; transform: translate(-50%, -50%); border-radius: 50%; background: rgba(0,0,0,.45); cursor: pointer; display: none; }
 .vplay::after { content: ''; position: absolute; left: 25px; top: 19px; border-left: 20px solid #fff; border-top: 13px solid transparent; border-bottom: 13px solid transparent; }
 .vplayer.paused .vplay { display: block; }
-.vplayer.missing .vplay, .vplayer.missing .vfull { display: none; }
-.vbar { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: rgba(0,20,79,.42); backdrop-filter: blur(8px); color: #fff; }
-.vbar button { flex: none; height: 28px; min-width: 28px; padding: 0 8px; border: 1px solid rgba(255,255,255,.25); border-radius: 7px; background: transparent; color: #fff; font: 700 12px var(--sans); cursor: pointer; }
-.vbar button:hover { background: rgba(255,255,255,.12); }
+.vplayer.missing .vplay, .vplayer.missing .vfull, .vplayer.missing .vctl { display: none; }
+.vctl { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 36px 10px 8px; background: linear-gradient(to top, rgba(0,0,0,.7), rgba(0,0,0,0)); opacity: 0; transition: opacity .25s; }
+.vplayer:hover .vctl, .vplayer:hover .vfull, .vplayer:focus-within .vctl, .vplayer:focus-within .vfull { opacity: 1; }
+.vbar { display: flex; align-items: center; gap: 8px; color: #fff; }
+.vbar button { flex: none; height: 26px; min-width: 28px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: #fff; font: 700 12px var(--sans); cursor: pointer; }
+.vbar button:hover { background: rgba(255,255,255,.18); }
 .vbar input[type=range] { flex: 1; min-width: 0; accent-color: var(--yel); cursor: pointer; }
-.vbar .vt { flex: none; font: 600 12px var(--mono); color: #fff; min-width: 92px; text-align: right; }
-.vmarks { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 10px 10px; background: rgba(0,20,79,.42); backdrop-filter: blur(8px); }
-.vmarks button { height: 24px; padding: 0 9px; border: 0; border-radius: 12px; background: rgba(255,255,255,.22); color: #fff; font: 700 11.5px var(--sans); cursor: pointer; }
+.vbar .vt { flex: none; font: 600 12px var(--mono); color: #fff; min-width: 92px; text-align: right; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+.vmarks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.vmarks button { height: 22px; padding: 0 9px; border: 0; border-radius: 11px; background: rgba(255,255,255,.2); color: #fff; font: 700 11px var(--sans); cursor: pointer; }
 .vmarks button:hover { background: var(--yel); color: #00144F; }
 .zoomable, .fgrid img { cursor: zoom-in; }
 #lb { position: fixed; inset: 0; z-index: 50; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: rgba(0,20,79,.86); cursor: zoom-out; }
@@ -26,7 +27,7 @@
 
 <div id="lb" role="dialog" aria-label="Imagem ampliada"><img alt=""><div class="cap"></div></div>
 
-<div class="vplayer paused"><video preload="metadata" playsinline><source src="video/exemplo.mp4" type="video/mp4"></video><button type="button" class="vfull" data-act="full" aria-label="Tela cheia"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><div class="vplay" aria-hidden="true"></div><div class="vmissing">Vídeo não encontrado: coloque o arquivo em video/exemplo.mp4</div><div class="vbar"><input type="range" min="0" max="1000" value="0" aria-label="Posição no vídeo do exemplo"><span class="vt">0,0 s / 0,0 s</span><button type="button" data-act="slow">1x</button></div><div class="vmarks"><button type="button" data-t="0.0">Momento 1 0,0 s</button><button type="button" data-t="3.0">Momento 2 3,0 s</button></div></div>
+<div class="vplayer paused"><video preload="metadata" playsinline><source src="video/exemplo.mp4" type="video/mp4"></video><button type="button" class="vfull" data-act="full" aria-label="Tela cheia"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><div class="vplay" aria-hidden="true"></div><div class="vmissing">Vídeo não encontrado: coloque o arquivo em video/exemplo.mp4</div><div class="vctl"><div class="vbar"><input type="range" min="0" max="1000" value="0" aria-label="Posição no vídeo do exemplo"><span class="vt">0,0 s / 0,0 s</span><button type="button" data-act="slow">1x</button></div><div class="vmarks"><button type="button" data-t="0.0">Momento 1 0,0 s</button><button type="button" data-t="3.0">Momento 2 3,0 s</button></div></div></div>
 
 <img class="zoomable" src="img/exemplo.jpg" alt="Descrição da imagem">
 

@@ -19,7 +19,7 @@ The look comes from `template.html` (based on the Kinebot product decks): a fixe
 | Example | The running example | `.side` with the score, `.card` with `table.extable` (Referência vs each source, `td.ok` and `td.no`) |
 | Example tie | One line on a later slide | `.card.ex` with `h3` tag "No exemplo" |
 | Image grid | Real frames side by side | `.card` with `.fgrid`, captions `figcaption.ok` / `.bad`; every image opens bigger on click |
-| Video | The running example, so people see it themselves | `.vplayer`: click the video to play or pause (a round play icon shows while paused), full-screen arrows on the top right, a bar with scrubber, time and 0,5x, and `.vmarks` buttons that jump to the key seconds (`data-t`) |
+| Video | The running example, so people see it themselves | `.vplayer`: click the video to play or pause (a round play icon shows while paused), controls drawn over the video on a transparent gradient that appear only on hover (full-screen arrows on the top right, scrubber, time and 0,5x at the bottom, and `.vmarks` buttons) that jump to the key seconds (`data-t`) |
 | Closing: proposal | Research and decision decks | `.side` "O que sabemos" with two `.kv.sm` cards, `.prop` dark card with numbered `.it` rows |
 | Closing: takeaways | Explainer, training, product | `.cards3` with three ideas, a `.gc` card with where to see more |
 | Closing: next steps | Status | `.steps` rows with `.sc.done`, `.now`, `.next`, `.block`, owner and date |
