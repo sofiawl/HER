@@ -42,7 +42,7 @@ A skill that reuses this one (for example `/her:recap`) keeps its own format and
 ## Flow (build)
 
 1. **Point.** Write the main point in one sentence and what the audience should do or know after it (a decision for research and decision decks). If you cannot, ask before planning.
-2. **Pick the running example.** One real case from the data (a video, a run, a user) that shows the main finding. It gets its own slide after the method and a short "No exemplo" box on every later slide where it fits. Pull its numbers from the raw files, not from memory.
+2. **Pick the running example.** One real case from the data (a video, a run, a user) that shows the main finding. It gets its own slide after the method, with the video in the player when there is one, and a short "No exemplo" box on every later slide where it fits. Pull its numbers from the raw files, not from memory.
 3. **Plan in chat.** Per slide: kicker, title (a claim, not a topic), the one number, the visual, the example tie-in, and the source of each number. At most 7 content slides plus cover. Send it with `send_to_user` and **stop for her OK**.
 4. **Build.** Copy `template.html`, replace the example slides, follow `FORMAT.md`. Keep the logo as inline base64.
 5. **Look at it.** Render at 1600x900 (headless Chrome, or `html_preview`; if neither works, ask her for screenshots). Fix overlaps, cut text, legends far from charts.

@@ -126,6 +126,23 @@ svg text { font-family: var(--sans); white-space: pre; }
 .sc.now { background: var(--p100); color: var(--p700); }
 .sc.next { background: var(--g100); color: var(--g400); }
 .sc.block { background: var(--or100); color: var(--or800); }
+.vplayer { background: #0b1230; border-radius: 12px; overflow: hidden; position: relative; }
+.vplayer video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.vplayer .vmissing { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 16 / 9; display: none; align-items: center; justify-content: center; text-align: center; padding: 20px; color: #fff; font: 700 14px/1.4 var(--sans); background: #00144F; }
+.vplayer.missing .vmissing { display: flex; }
+.vbar { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: #00144F; color: #fff; }
+.vbar button { flex: none; height: 28px; min-width: 28px; padding: 0 8px; border: 1px solid rgba(255,255,255,.25); border-radius: 7px; background: transparent; color: #fff; font: 700 12px var(--sans); cursor: pointer; }
+.vbar button:hover { background: rgba(255,255,255,.12); }
+.vbar input[type=range] { flex: 1; min-width: 0; accent-color: var(--yel); cursor: pointer; }
+.vbar .vt { flex: none; font: 600 12px var(--mono); color: #B0BFEA; min-width: 92px; text-align: right; }
+.vmarks { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 10px 10px; background: #00144F; }
+.vmarks button { height: 24px; padding: 0 9px; border: 0; border-radius: 12px; background: rgba(255,255,255,.14); color: #fff; font: 700 11.5px var(--sans); cursor: pointer; }
+.vmarks button:hover { background: var(--yel); color: #00144F; }
+.zoomable, .fgrid img { cursor: zoom-in; }
+#lb { position: fixed; inset: 0; z-index: 50; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: rgba(0,20,79,.86); cursor: zoom-out; }
+#lb.on { display: flex; }
+#lb img { max-width: 92vw; max-height: 84vh; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.5); background: #fff; }
+#lb .cap { color: #fff; font: 700 16px var(--sans); max-width: 80vw; text-align: center; }
 @media (prefers-reduced-motion: reduce) {
 	*, *::before, *::after { transition: none !important; animation: none !important; }
 }
@@ -135,6 +152,7 @@ svg text { font-family: var(--sans); white-space: pre; }
 </style>
 </head>
 <body>
+<div id="lb" role="dialog" aria-label="Imagem ampliada"><img alt=""><div class="cap"></div></div>
 <div id="viewport"><div id="stage">
 <div id="bar"></div>
 
@@ -163,7 +181,7 @@ svg text { font-family: var(--sans); white-space: pre; }
 	<div class="sh"><div class="kicker">02 · Exemplo</div><h2>Um caso real do começo ao fim <small>o que ele mostra</small></h2></div>
 	<div class="side">
 		<div class="card an" data-i="1"><div class="kv sm">4 de 6<span class="vs">x</span>4 de 6</div><div class="kl">campos certos neste caso, <b>mas não os mesmos</b></div></div>
-		<div class="card an" data-i="2"><h3><span class="tag">Entrada</span>O que a fonte recebeu</h3><p>Uma linha com a entrada real do caso.</p></div>
+		<div class="an" data-i="2"><div class="vplayer"><video preload="metadata" playsinline><source src="video/exemplo.mp4" type="video/mp4"></video><div class="vmissing">Vídeo não encontrado: coloque o arquivo em video/exemplo.mp4</div><div class="vbar"><button type="button" data-act="play">Play</button><button type="button" data-act="restart">Reiniciar</button><input type="range" min="0" max="1000" value="0" aria-label="Posição no vídeo do exemplo"><span class="vt">0,0 s / 0,0 s</span><button type="button" data-act="slow">1x</button><button type="button" data-act="full">Tela cheia</button></div><div class="vmarks"><button type="button" data-t="0.0">Momento 1 0,0 s</button><button type="button" data-t="3.0">Momento 2 3,0 s</button></div></div></div>
 	</div>
 	<div class="card an" data-i="3" style="position:absolute; left:576px; top:160px; width:960px;">
 		<table class="extable">
@@ -198,9 +216,9 @@ svg text { font-family: var(--sans); white-space: pre; }
 		<div class="fgrid" style="grid-template-columns:150px 1fr 1fr 1fr">
 			<div></div><div class="h">Coluna 1</div><div class="h">Coluna 2</div><div class="h">Coluna 3</div>
 			<div class="r">Linha<span>detalhe</span></div>
-			<figure><img src="img/exemplo.jpg" alt="Quadro"><figcaption class="ok">certo</figcaption></figure>
-			<figure><img src="img/exemplo.jpg" alt="Quadro"><figcaption>neutro</figcaption></figure>
-			<figure><img src="img/exemplo.jpg" alt="Quadro"><figcaption class="bad">errado</figcaption></figure>
+			<figure><img class="zoomable" src="img/exemplo.jpg" alt="Quadro"><figcaption class="ok">certo</figcaption></figure>
+			<figure><img class="zoomable" src="img/exemplo.jpg" alt="Quadro"><figcaption>neutro</figcaption></figure>
+			<figure><img class="zoomable" src="img/exemplo.jpg" alt="Quadro"><figcaption class="bad">errado</figcaption></figure>
 		</div>
 	</div>
 </section>
@@ -430,6 +448,43 @@ svg text { font-family: var(--sans); white-space: pre; }
 		}
 	}
 
+
+	function fmtT(t) { return (isFinite(t) ? t : 0).toFixed(1).replace('.', ',') + ' s'; }
+	Array.prototype.forEach.call(document.querySelectorAll('.vplayer'), function (p) {
+		var v = p.querySelector('video'), range = p.querySelector('input[type=range]'), vt = p.querySelector('.vt'), play = p.querySelector('[data-act=play]');
+		function sync() {
+			var d = v.duration || 0;
+			range.value = d ? Math.round(v.currentTime / d * 1000) : 0;
+			vt.textContent = fmtT(v.currentTime) + ' / ' + fmtT(d);
+			play.textContent = v.paused ? 'Play' : 'Pausa';
+		}
+		['timeupdate', 'loadedmetadata', 'play', 'pause', 'seeked'].forEach(function (ev) { v.addEventListener(ev, sync); });
+		v.addEventListener('error', function () { p.classList.add('missing'); });
+		Array.prototype.forEach.call(v.querySelectorAll('source'), function (s) { s.addEventListener('error', function () { p.classList.add('missing'); }); });
+		play.addEventListener('click', function () { if (v.paused) v.play(); else v.pause(); });
+		p.querySelector('[data-act=restart]').addEventListener('click', function () { v.currentTime = 0; v.play(); });
+		p.querySelector('[data-act=slow]').addEventListener('click', function (e) { v.playbackRate = v.playbackRate === 1 ? 0.5 : 1; e.target.textContent = v.playbackRate === 1 ? '1x' : '0,5x'; });
+		p.querySelector('[data-act=full]').addEventListener('click', function () { if (v.requestFullscreen) v.requestFullscreen(); });
+		range.addEventListener('input', function () { if (v.duration) v.currentTime = range.value / 1000 * v.duration; });
+		v.addEventListener('click', function () { if (v.paused) v.play(); else v.pause(); });
+		Array.prototype.forEach.call(p.querySelectorAll('.vmarks [data-t]'), function (b) {
+			b.addEventListener('click', function () { v.pause(); v.currentTime = parseFloat(b.getAttribute('data-t')); });
+		});
+	});
+	var lb = document.getElementById('lb');
+	function openLb(img) {
+		lb.querySelector('img').src = img.currentSrc || img.src;
+		var fig = img.closest('figure'), cap = fig && fig.querySelector('figcaption');
+		lb.querySelector('.cap').textContent = img.alt + (cap ? ' · ' + cap.textContent : '');
+		lb.classList.add('on');
+	}
+	function closeLb() { lb.classList.remove('on'); }
+	lb.addEventListener('click', closeLb);
+	Array.prototype.forEach.call(document.querySelectorAll('.zoomable, .fgrid img'), function (img) {
+		img.addEventListener('click', function () { openLb(img); });
+	});
+	function pauseAll() { Array.prototype.forEach.call(document.querySelectorAll('.vplayer video'), function (v) { v.pause(); }); }
+
 	var stage = document.getElementById('stage');
 	function scale() { stage.style.transform = 'scale(' + Math.min(window.innerWidth / 1600, window.innerHeight / 900) + ')'; }
 	window.addEventListener('resize', scale);
@@ -461,6 +516,8 @@ svg text { font-family: var(--sans); white-space: pre; }
 	function show(n, full) {
 		n = Math.max(0, Math.min(slides.length - 1, n));
 		cur = n;
+		pauseAll();
+		closeLb();
 		slides.forEach(function (s, k) { s.classList.toggle('active', k === n); s.classList.toggle('past', k < n); });
 		counter.textContent = (n + 1) + ' / ' + slides.length;
 		bar.style.width = ((n + 1) / slides.length * 100) + '%';
@@ -477,6 +534,8 @@ svg text { font-family: var(--sans); white-space: pre; }
 	document.addEventListener('keydown', function (e) {
 		if (e.metaKey || e.ctrlKey || e.altKey) return;
 		var k = e.key;
+		if (lb.classList.contains('on')) { if (k === 'Escape' || k === ' ' || k === 'Enter') { e.preventDefault(); closeLb(); } return; }
+		if (e.target.closest && e.target.closest('.vplayer')) return;
 		if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'Enter') { e.preventDefault(); next(); }
 		else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); prev(); }
 		else if (k === 'Home') show(0);
@@ -489,7 +548,7 @@ svg text { font-family: var(--sans); white-space: pre; }
 		}
 	});
 	document.addEventListener('click', function (e) {
-		if (e.target.closest('a')) return;
+		if (e.target.closest('a, .vplayer, .zoomable, .fgrid img, #lb')) return;
 		if (e.clientX < window.innerWidth * 0.3) prev(); else next();
 	});
 	window.addEventListener('hashchange', function () {

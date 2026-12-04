@@ -18,10 +18,18 @@ The look comes from `template.html` (based on the Kinebot product decks): a fixe
 | Diagram | Method, pipeline, who sees what | `svg.dg` filled by `renderDiagram(id, {boxes, edges})`; box kinds `web`, `api`, `db`, `ai`, `ok`, `err`, `note`, `box` (group) |
 | Example | The running example | `.side` with the score, `.card` with `table.extable` (Referência vs each source, `td.ok` and `td.no`) |
 | Example tie | One line on a later slide | `.card.ex` with `h3` tag "No exemplo" |
-| Image grid | Real frames side by side | `.card` with `.fgrid`, captions `figcaption.ok` / `.bad` |
+| Image grid | Real frames side by side | `.card` with `.fgrid`, captions `figcaption.ok` / `.bad`; every image opens bigger on click |
+| Video | The running example, so people see it themselves | `.vplayer` with play, restart, scrubber, time, 0,5x, full screen, and `.vmarks` buttons that jump to the key seconds (`data-t`) |
 | Closing: proposal | Research and decision decks | `.side` "O que sabemos" with two `.kv.sm` cards, `.prop` dark card with numbered `.it` rows |
 | Closing: takeaways | Explainer, training, product | `.cards3` with three ideas, a `.gc` card with where to see more |
 | Closing: next steps | Status | `.steps` rows with `.sc.done`, `.now`, `.next`, `.block`, owner and date |
+
+## Media
+
+- Videos live in `video/<id>.mp4` next to the deck, images in `img/`. Use the face-blurred version when the deck leaves the team.
+- Mark buttons name the moment and the second ("Squat 1,6 s"), and pause on that frame.
+- Any `img.zoomable` or `.fgrid img` opens in the lightbox; click or Esc closes it. Clicks on the player or an image never change slide, and the slide change pauses every video.
+- If the video file is missing, the player says where to put it instead of breaking the slide.
 
 ## Charts
 
