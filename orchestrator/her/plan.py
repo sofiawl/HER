@@ -155,7 +155,7 @@ def guide_text(config):
         "2. Grill Sofia, write <path>/decisions.md and <path>/plan.json.",
         "3. `her check <id>` until it prints the plan without problems.",
         "4. Show Sofia the plan and the missing skills. On approval run `her approve <id>`.",
-        "   With a card, move it to started in Kineloop.",
+        "   With a card, ask Sofia whether to move it to started in Kineloop (HER rule 9).",
         "5. Loop until `her next <id>` returns no ready steps:",
         f"   a. For each ready step (at most {config.max_parallel} at once; `her next` already holds",
         "      back a second writing step in the same repo): `her begin <id> <sid>` prints the brief.",

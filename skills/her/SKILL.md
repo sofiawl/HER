@@ -53,7 +53,7 @@ ledger says it is. The ledger is the memory, not this chat.
    and fix the plan until it passes.
 6. Show Sofia the plan from `her check` and any missing skills. Suggest
    creating each missing skill afterwards, never silently. Wait for her yes.
-7. On approval run `her approve <id>`. With a card, move it to started.
+7. On approval run `her approve <id>`. With a card, ask Sofia whether to move it to started (HER rule 9).
 8. Run the loop.
 
 ## The loop
@@ -105,9 +105,11 @@ Repeat until `her next <id>` prints `"finished": true`.
 
 Run `her summary <id>` and report in chat: what each step did, the metrics
 verdicts, the last rodrigo result per stack, PR links, open questions,
-missing skills. With a card, comment the
-summary on it (`kineloop_add_issue_comment`) after `../humanizer/PASS.md`
-channel `kineloop-comment`, and move it to review when PRs are open. Any card
+missing skills. With a card, draft the summary comment in chat (after
+`../humanizer/PASS.md` channel `kineloop-comment`) and post it only when Sofia
+says so. Never change the card's state yourself: HER PRs are drafts, and a card
+goes to review only after Sofia marks its PRs ready and asks for the move (HER
+rule 9). Any card
 title, description, or document HER creates or edits on Kineloop: `kineloop-card`
 pass before post. Name **who should review** (never Sofia on her own PRs). Open every PR as a draft (`gh pr create --draft`); Sofia marks it ready. Do not merge the stack (HER rule 10).
 

@@ -274,10 +274,8 @@ Do not mirror the chat packet on GitHub review `body`.
 
 ## 10. Kineloop ML-186
 
-When Sofia is the reviewer (not the author), each completed pass must touch the tracker under https://loop.zslippy.com/issue/ML-186.
+When Sofia is the reviewer (not the author), each completed pass ends with a drafted tracker update for https://loop.zslippy.com/issue/ML-186. Nothing is posted or changed on Kineloop until Sofia says so (HER rule 9).
 
 1. Locate the sub-issue whose description lists this PR URL or this stack's root PR.
-2. Add a comment (pt-BR): one line per PR reviewed with GitHub verdict, link to the submitted review, GitHub state labels changed, and any ISSUE still open.
-3. If the sub-issue is missing, create or refresh it using the same rules as the "PR review requests -> Kineloop ML-186" routine (one issue per stack, merge order in the body).
-
-If Kineloop MCP is not authenticated, output the comment body in chat for Sofia and flag `ML-186 not updated`.
+2. Draft the comment (pt-BR) in chat: one line per PR reviewed with GitHub verdict, link to the submitted review, GitHub state labels changed, and any ISSUE still open. Post it on her yes.
+3. If the sub-issue is missing, say so and offer to create it using the same rules as the "PR review requests -> Kineloop ML-186" routine (one issue per stack, merge order in the body).

@@ -17,11 +17,11 @@ Follow `references/pr-review.md` end to end. Comment voice: `COMMENT-VOICE.md`. 
 
 **Audiences:** GitHub inline threads only (`event` for verdict). Chat = Sofia (recap, stack routing, producer pass, QA, screenshot command list, her follow-ups).
 
-**Next action first:** worktree → parse stack depth → CI + bot baseline → QA → layers in parallel (rodrigo, architect, metrics on stack-top or single) or §7 fallback → posting gate → merge and dedupe inlines → `# Evidence` via `gh` if approving → post review → sync GitHub state labels (cosmos/research/pdi only; §8) → force-remove worktree → chat report → **ML-186** sub-issue update.
+**Next action first:** worktree → parse stack depth → CI + bot baseline → QA → layers in parallel (rodrigo, architect, metrics on stack-top or single) or §7 fallback → posting gate → merge and dedupe inlines → `# Evidence` via `gh` if approving → post review → sync GitHub state labels (cosmos/research/pdi only; §8) → force-remove worktree → chat report → **ML-186** comment drafted in chat.
 
 The layers return findings; only pr-review posts. Layers: `../rodrigo/SKILL.md` (is everything where the PR says it is), `../architect/SKILL.md` (is the design and placement right), `../metrics/SKILL.md` (did the numbers regress).
 
-After the chat report, update the matching sub-issue under [ML-186](https://loop.zslippy.com/issue/ML-186): find the row by PR URL or stack root, add a short comment in Brazilian Portuguese (verdict, review link, label changes, open blockers). If Kineloop tools are unavailable, say so in chat and paste the comment text for Sofia to post; do not skip silently.
+After the chat report, draft the comment for the matching sub-issue under [ML-186](https://loop.zslippy.com/issue/ML-186) (found by PR URL or stack root), in Brazilian Portuguese: verdict, review link, label changes, open blockers. Show it in chat and post it only when Sofia says so (HER rule 9).
 
 Do not commit or push unless Sofia asks outside this skill.
 
