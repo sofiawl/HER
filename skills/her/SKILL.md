@@ -90,7 +90,12 @@ Repeat until `her next <id>` prints `"finished": true`.
    blocked because the model was not strong enough, move it up a tier in
    `plan.json` and run `her check` first.
 7. Between rounds, say one line of progress: which steps finished, which run.
-8. After a step opens PRs, and after any restack or fixup of a stack, run
+8. Before any commit, push, PR body or comment you make yourself as
+   controller (fixups, restacks, trailer edits, body updates), apply HER rule 9:
+   docs and tests the change touches match it, and PR text tells only the net
+   change against the base, never the intermediate steps.
+   `her begin` briefs carry the same line for implementers.
+9. After a step opens PRs, and after any restack or fixup of a stack, run
    `/her:rodrigo` on the stack: a fresh read-only `sonnet` subagent with
    `skills/rodrigo/SKILL.md`, the PR numbers and the repo path. Show Sofia
    the findings. Fixes she accepts go back as new steps (`/her:lazy` for
