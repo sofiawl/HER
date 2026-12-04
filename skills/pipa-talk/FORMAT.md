@@ -26,6 +26,9 @@ The look comes from `template.html` (based on the Kinebot product decks): a fixe
 
 ## Media
 
+Every deck HER builds, in any format, shows videos in the player and opens images on click. `template.html` already has both. Another format (recap's, or an old deck) takes them from `media.html`: its style goes into the deck CSS, the `#lb` div right after `<body>`, the `.vplayer` block where the video goes, and its script before the navigation code. Then wire the navigation: the slide change calls `pauseAll()` and `closeLb()`, the click handler ignores `.vplayer, .zoomable, .fgrid img, #lb`, and the keydown handler closes the lightbox on Escape and ignores keys while focus is inside a player.
+
+
 - Videos live in `video/<id>.mp4` next to the deck, images in `img/`. Use the face-blurred version when the deck leaves the team.
 - Mark buttons name the moment and the second ("Squat 1,6 s"), and pause on that frame.
 - Any `img.zoomable` or `.fgrid img` opens in the lightbox; click or Esc closes it. Clicks on the player or an image never change slide, and the slide change pauses every video.

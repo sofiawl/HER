@@ -16,6 +16,8 @@ Mode: professor.
 
 Reference files: `collect.py` (deterministic collector), `DECK.md` (slide rules, template, build and render), `../metrics/VERIFY.md` (verification gate).
 
+Builds on `/her:pipa-talk`: the audience review (`../pipa-talk/REVIEW.md`) and the plan rules come from there. Recap keeps its own purpose (the week) and its own format (`DECK.md`), which override `../pipa-talk/FORMAT.md` and `template.html`.
+
 ## Inputs
 
 - Window: start and end date. Default: last Tuesday through today. Confirm it in one line, do not interview.
@@ -33,7 +35,7 @@ Reference files: `collect.py` (deterministic collector), `DECK.md` (slide rules,
 4. **Fill the gaps she answered.** Find the cost or time figure, copy the images, or run the missing job only if she said so (a stage rerun, a frame export). Never invent a number to close a gap.
 5. **Build.** `DECK.md` sections 2 and 3. Copy the template to `~/Documents/kinebot-reports/presentations/<slug>/`, write the slides, render the PDF.
 6. **Look at it.** Render each page to PNG and read them yourself (`DECK.md` section 4). Fix cut images, overlapping text, wrong counts, before showing her.
-7. **Number check.** One `sonnet` subagent that did not write the deck re-reads each number on the slides from its source and lists mismatches (`../metrics/VERIFY.md`). Fix them. Then run the character check in `DECK.md` section 4.
+7. **Number check.** One `sonnet` subagent that did not write the deck re-reads each number on the slides from its source and lists mismatches (`../metrics/VERIFY.md`). Fix them. Then one more `sonnet` subagent runs `../pipa-talk/REVIEW.md` sections 1 to 4 (point, audience, text, examples) and you fix what it finds. Then run the character check in `DECK.md` section 4.
 8. **Hand back.** Folder, `index.html`, PDF path, page count, the headline line, open points, anything left as placeholder. Iterate on her edits by editing `index.html` in place and re-rendering. Do not commit anything.
 
 ## Hard rules
@@ -67,3 +69,4 @@ Model tiers: HER rule 6. Cursor slugs per chore: `../MODELS-CURSOR.md`.
 | Group the recap, write the slide plan, write the slides | main session | Needs her answers |
 | Optional Remotion video (only if she asks) | `sonnet` | Brief in `DECK.md` section 5 |
 | Independent number check | `sonnet` | Not the agent that wrote the slides |
+| Audience review (`../pipa-talk/REVIEW.md`) | `sonnet` | Not the agent that wrote the slides |

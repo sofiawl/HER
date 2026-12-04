@@ -126,7 +126,7 @@ svg text { font-family: var(--sans); white-space: pre; }
 .sc.now { background: var(--p100); color: var(--p700); }
 .sc.next { background: var(--g100); color: var(--g400); }
 .sc.block { background: var(--or100); color: var(--or800); }
-.vplayer { background: #0b1230; border-radius: 12px; overflow: hidden; position: relative; }
+.vplayer { background: transparent; border-radius: 12px; overflow: hidden; position: relative; }
 .vplayer video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
 .vplayer .vmissing { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 16 / 9; display: none; align-items: center; justify-content: center; text-align: center; padding: 20px; color: #fff; font: 700 14px/1.4 var(--sans); background: #00144F; }
 .vplayer.missing .vmissing { display: flex; }
@@ -136,13 +136,13 @@ svg text { font-family: var(--sans); white-space: pre; }
 .vplay::after { content: ''; position: absolute; left: 25px; top: 19px; border-left: 20px solid #fff; border-top: 13px solid transparent; border-bottom: 13px solid transparent; }
 .vplayer.paused .vplay { display: block; }
 .vplayer.missing .vplay, .vplayer.missing .vfull { display: none; }
-.vbar { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: #00144F; color: #fff; }
+.vbar { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: rgba(0,20,79,.42); backdrop-filter: blur(8px); color: #fff; }
 .vbar button { flex: none; height: 28px; min-width: 28px; padding: 0 8px; border: 1px solid rgba(255,255,255,.25); border-radius: 7px; background: transparent; color: #fff; font: 700 12px var(--sans); cursor: pointer; }
 .vbar button:hover { background: rgba(255,255,255,.12); }
 .vbar input[type=range] { flex: 1; min-width: 0; accent-color: var(--yel); cursor: pointer; }
-.vbar .vt { flex: none; font: 600 12px var(--mono); color: #B0BFEA; min-width: 92px; text-align: right; }
-.vmarks { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 10px 10px; background: #00144F; }
-.vmarks button { height: 24px; padding: 0 9px; border: 0; border-radius: 12px; background: rgba(255,255,255,.14); color: #fff; font: 700 11.5px var(--sans); cursor: pointer; }
+.vbar .vt { flex: none; font: 600 12px var(--mono); color: #fff; min-width: 92px; text-align: right; }
+.vmarks { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 10px 10px; background: rgba(0,20,79,.42); backdrop-filter: blur(8px); }
+.vmarks button { height: 24px; padding: 0 9px; border: 0; border-radius: 12px; background: rgba(255,255,255,.22); color: #fff; font: 700 11.5px var(--sans); cursor: pointer; }
 .vmarks button:hover { background: var(--yel); color: #00144F; }
 .zoomable, .fgrid img { cursor: zoom-in; }
 #lb { position: fixed; inset: 0; z-index: 50; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: rgba(0,20,79,.86); cursor: zoom-out; }

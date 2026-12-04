@@ -1,6 +1,6 @@
 # Recap deck
 
-Shared by `/her:recap`. Derived from the S07E06 deck built for the 2026-10-20 to 2026-10-26 recap (`~/Documents/kinebot-reports/presentations/niosh-semana-20-26-10/`). When in doubt, do what that deck does.
+Shared by `/her:recap`. This is recap's own format: it overrides `../pipa-talk/FORMAT.md`, while the audience review in `../pipa-talk/REVIEW.md` still applies. Derived from the S07E06 deck built for the 2026-10-20 to 2026-10-26 recap (`~/Documents/kinebot-reports/presentations/niosh-semana-20-26-10/`). When in doubt, do what that deck does.
 
 ## 1. Slide plan (shown before building)
 
@@ -40,6 +40,7 @@ Questions to put at the end of the plan, only for real gaps: cost source, an ima
 - Cost and time: say the statistic (mean error, median) and the unit. Cost shows tokens too when part of the pipeline runs on own hardware at zero API cost.
 - The image on a slide must match its text: a distance above the table limit shows the real measured value and the clamped value, a "now works" claim shows the frame from the run that now works.
 - A table row she asked to drop stays dropped on every later render.
+- Every video uses the player and every image opens bigger on click: copy `../pipa-talk/media.html` into the deck as `../pipa-talk/FORMAT.md` (Media) says.
 
 ## 4. Render and check
 
@@ -64,7 +65,7 @@ Then read the PNGs (a contact sheet of two columns is enough, one page at full s
 
 Only when she asks. Invoke `/remotion-create` through a `sonnet` subagent. Brief it with: output project `<deck folder>/video-<tema>/`, render `<deck folder>/video-<tema>.mp4`, 1920x1080, 30 fps, about 12 s, on-screen text in pt-BR and short, which real images from the research folder to use, which example was untrusted before and trusted now, and "do not commit or touch other projects".
 
-Embed it in the slide as `<video>` with a poster frame. Slow it down for reading (an ffmpeg `setpts` stretch), keep text beside it and the frame uncropped. If she says it is bloated or cut, shrink the video column, enlarge the images and move captions beside it, then re-render and look again.
+Embed it in the slide with the player from `../pipa-talk/media.html` and a poster frame. Slow it down for reading (an ffmpeg `setpts` stretch), keep text beside it and the frame uncropped. If she says it is bloated or cut, shrink the video column, enlarge the images and move captions beside it, then re-render and look again.
 
 ## 6. Her edits
 
